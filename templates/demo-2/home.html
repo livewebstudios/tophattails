@@ -4,7 +4,7 @@
 {{> head}}
 <meta name="theme-color" content="#F3EEE6">
 <link rel="preload" href="{{root}}assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="{{root}}assets/img/poster/d2-assembled.webp" type="image/webp">
+<link rel="preload" as="image" href="{{root}}assets/img/poster/d2-assembled.webp" imagesrcset="{{root}}assets/img/poster/d2-assembled-800.webp 800w, {{root}}assets/img/poster/d2-assembled.webp 1200w" imagesizes="(max-width: 999px) 108vw, 53vw" type="image/webp">
 <link rel="stylesheet" href="{{root}}shared/css/tokens.css">
 <link rel="stylesheet" href="{{root}}shared/css/base.css">
 <link rel="stylesheet" href="{{root}}shared/css/form.css">
@@ -23,13 +23,13 @@
     <div class="d2-hero__art" aria-hidden="true">
       <div class="d2-arch">
 {{#if backdrop.suburb}}
-        <img class="d2-arch__img" src="{{root}}assets/img/backdrops/backdrop-suburb.jpg" alt="" width="1024" height="688" data-arch>
+        <img class="d2-arch__img" src="{{root}}assets/img/backdrops/backdrop-suburb.jpg" srcset="{{root}}assets/img/backdrops/backdrop-suburb-640.jpg 640w, {{root}}assets/img/backdrops/backdrop-suburb.jpg 1024w" sizes="(max-width: 999px) 110vw, 54vw" alt="" width="1024" height="688" data-arch>
 {{else}}
         <svg class="d2-arch__sky" viewBox="0 0 520 300" preserveAspectRatio="xMidYMax slice" fill="currentColor">{{{sky "suburb" 520 300 14 1.1}}}</svg>
 {{/if}}
       </div>
       <div class="chim d2-hero__chim" data-chim="hero">
-        <img class="chim__poster" src="{{root}}assets/img/poster/d2-assembled.webp" alt="" width="{{posters.d2-assembled.width}}" height="{{posters.d2-assembled.height}}" fetchpriority="high">
+        <img class="chim__poster" src="{{root}}assets/img/poster/d2-assembled.webp" srcset="{{root}}assets/img/poster/d2-assembled-800.webp 800w, {{root}}assets/img/poster/d2-assembled.webp 1200w" sizes="(max-width: 999px) 108vw, 53vw" alt="" width="{{posters.d2-assembled.width}}" height="{{posters.d2-assembled.height}}" fetchpriority="high">
         <canvas class="chim__canvas" aria-hidden="true"></canvas>
       </div>
     </div>
@@ -60,7 +60,7 @@
   <section class="d2-index" id="parts" aria-labelledby="parts-h">
     <div class="wrap">
       <p class="d2-sc d2-kicker">{{home.partsEyebrow}}</p>
-      <div class="d2-head">
+      <div class="d2-head reveal">
         <h2 id="parts-h"><span class="d2-serif">{{before home.partsH2.d2 "top"}}</span> <span class="d2-cond">{{after home.partsH2.d2 "top"}}</span></h2>
         <span class="d2-head__rule"></span>
         <p class="d2-sc d2-head__aside">{{home.partsAside}}</p>
@@ -71,7 +71,7 @@
 {{#each parts}}
           <a class="d2-row" href="{{href}}" data-part="{{id}}">
             <span class="d2-row__n">{{n}}</span>
-            <span class="d2-row__main"><span class="d2-row__name">{{part}}</span><span class="d2-row__prob">{{problem}}</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">{{part}}</span> <span class="d2-row__prob">{{problem}}</span></span>
             <span class="d2-row__svc">{{service}}</span>
           </a>
 {{/each}}
@@ -90,7 +90,7 @@
 
   <section class="d2-work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="d2-head">
+      <div class="d2-head reveal">
         <h2 id="work-h"><span class="d2-serif">{{before home.whereH2 "Where"}}</span> <span class="d2-cond">{{after home.whereH2 "Where"}}</span></h2>
         <span class="d2-head__rule"></span>
       </div>
@@ -100,12 +100,12 @@
         <figure class="d2-frame">
           <div class="d2-frame__ph d2-frame__ph--{{kind}} d2-wipe">
 {{#if has}}
-            <img src="{{root}}assets/img/backdrops/backdrop-{{kind}}.jpg" alt="" width="1024" height="688" loading="lazy">
+            <img src="{{root}}assets/img/backdrops/backdrop-{{kind}}.jpg" srcset="{{root}}assets/img/backdrops/backdrop-{{kind}}-640.jpg 640w, {{root}}assets/img/backdrops/backdrop-{{kind}}.jpg 1024w" sizes="(max-width: 899px) 90vw, 30vw" alt="" width="1024" height="688" loading="lazy">
 {{else}}
             <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMax slice" fill="currentColor" aria-hidden="true">{{{sky kind 400 280 31 1}}}</svg>
 {{/if}}
           </div>
-          <figcaption><span>{{title}}</span><i>{{note}}</i></figcaption>
+          <figcaption><span>{{title}}</span> <i>{{note}}</i></figcaption>
         </figure>
 {{/each}}
         <figure class="d2-frame">

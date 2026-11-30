@@ -1,5 +1,5 @@
 // shared/js/chimney/mount.js
-// Poster first. The 3D chimney loads after first paint, and only when it should.
+// Poster first. The 3D chimney loads after first paint, on first use of the page, and only when it should.
 // No WebGL, reduced motion or Save-Data: the poster stays and Three.js is never fetched.
 const html = document.documentElement;
 
@@ -25,10 +25,22 @@ export const idle = (timeout = 1200) => new Promise((ok) => {
   if ('requestIdleCallback' in window) window.requestIdleCallback(() => ok(), { timeout }); else setTimeout(ok, Math.min(timeout, 300));
 });
 
+// The first sign that someone is using the page (pointer, touch, key, scroll), or a few quiet seconds after load.
+// The poster carries the first paint. The 3D build waits for this, so it never competes with the page loading.
+const firstUse = (quiet = 4000) => new Promise((ok) => {
+  const events = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+  let done = false;
+  const go = () => { if (done) return; done = true; for (const ev of events) window.removeEventListener(ev, go, true); ok(); };
+  for (const ev of events) window.addEventListener(ev, go, { passive: true, capture: true });
+  const arm = () => setTimeout(go, quiet);
+  if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm, { once: true });
+});
+
 // Create the page's one stage inside a holder (.chim with a .chim__poster and a .chim__canvas).
 // Resolves to the stage, or null when the page stays on posters.
 export async function mountStage(holder, opts) {
   if (!use3D || !holder) return null;
+  await firstUse();
   await idle(1200);
   try {
     const { createStage } = await import('./stage.js');

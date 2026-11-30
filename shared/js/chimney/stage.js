@@ -97,7 +97,10 @@ export function createStage(canvas, opts = {}) {
   function requestRender() { dirty = true; if (running && !raf) raf = requestAnimationFrame(frame); }
   const onFrame = (fn) => { tickers.add(fn); requestRender(); return () => tickers.delete(fn); };
   const onRender = (fn) => { afterRender.add(fn); return () => afterRender.delete(fn); };
-  function start() { if (!running) { running = true; requestRender(); } }
+  let held = false;
+  function start() { if (!running && !held) { running = true; requestRender(); } }
+  // hold(true) parks the loop until hold(false), whatever the visibility observer says. Used by tools/qa.mjs.
+  function hold(v) { held = !!v; if (held) stop(); else start(); }
   function stop() { running = false; if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; } }
 
   function resize() {
@@ -137,5 +140,5 @@ export function createStage(canvas, opts = {}) {
   if (cssW === 1 && cssH === 1) applyView();
   requestRender();
   return { chimney, canvas, renderer, camera, setView, getView, fitSpan, fitAspect, frameCenter, setBounds, project, projectPoint, pick,
-    requestRender, renderNow, onFrame, onRender, resize, start, stop, ready, dispose };
+    requestRender, renderNow, onFrame, onRender, resize, start, stop, hold, ready, dispose };
 }

@@ -32,7 +32,7 @@
 .site-footer__logo{width:auto;height:var(--ft-logo-h,48px)}
 .site-footer__brand p{margin-top:16px;max-width:32ch}
 .site-footer__col{display:grid;gap:4px;align-content:start;font-style:normal}
-.site-footer__col a{justify-self:start}
+.site-footer__col a{justify-self:start;padding-block:4px}
 .site-footer__col a:hover{text-decoration:underline;text-underline-offset:4px}
 .site-footer__col .badge-verified{margin-top:14px}
 .site-footer__bot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px;border-top:1px solid var(--ft-rule)}

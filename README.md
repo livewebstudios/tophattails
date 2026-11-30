@@ -37,7 +37,16 @@ node tools/render.mjs       # re-render the chimney posters and part plates (nee
 node tools/qa.mjs           # browser checks and screenshots (needs Chrome)
 ```
 
-No `npm install` is needed. The tools use only Node built-ins and a local Chrome.
+No `npm install` is needed. The tools use only Node built-ins (Node 22 or newer) and a local Chrome.
+`tools/qa.mjs` writes its screenshots to `../screenshots`, outside the repo.
+
+## How the 3D chimney loads
+
+Every chimney is a static WebP poster first. The live canvas (Three.js) starts on the first sign of use
+(pointer, touch, key or scroll) or after four quiet seconds, then fades in over the poster. With no WebGL, with `prefers-reduced-motion: reduce`, or with Save-Data on, Three.js is never
+fetched: the poster stays and the nine part links still work. Each page uses one WebGL canvas at most.
+
+`window.__tht` and `stage.hold()` exist only so `tools/qa.mjs` can freeze the scene for screenshots.
 
 ## Deploy
 

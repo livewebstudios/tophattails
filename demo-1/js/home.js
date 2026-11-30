@@ -9,10 +9,6 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 initNav($('[data-nav]')); initMenu(); initAnchors(); initForm(); initReveals(); initLenis();
 
-// the dusk backdrop fades in after first paint so the headline stays the largest paint
-const dusk = $('[data-fade]');
-if (dusk) { const on = () => dusk.classList.add('is-in'); if (dusk.complete) on(); else dusk.addEventListener('load', on); }
-
 // ---------------------------------------------------------------- hero parallax: scroll + pointer drift
 const hero = $('.d1-hero');
 if (!reduced) {

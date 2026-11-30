@@ -4,7 +4,7 @@
 {{> head}}
 <meta name="theme-color" content="#0C2136">
 <link rel="preload" href="{{root}}assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="{{root}}assets/img/poster/d3-line.webp" type="image/webp">
+<link rel="preload" as="image" href="{{root}}assets/img/poster/d3-line.webp" imagesrcset="{{root}}assets/img/poster/d3-line-700.webp 700w, {{root}}assets/img/poster/d3-line.webp 1200w" imagesizes="(max-width: 999px) 78vw, 40vw" type="image/webp">
 <link rel="stylesheet" href="{{root}}shared/css/tokens.css">
 <link rel="stylesheet" href="{{root}}shared/css/base.css">
 <link rel="stylesheet" href="{{root}}shared/css/anchors.css">
@@ -34,7 +34,7 @@
         <div class="d3-stage" data-stage>
           <div class="d3-fit" data-fit data-poster="d3-line">
             <div class="chim d3-hero__chim" data-chim="hero">
-              <img class="chim__poster" src="{{root}}assets/img/poster/d3-line.webp" alt="{{ui.chimneyAlt}}" width="{{posters.d3-line.width}}" height="{{posters.d3-line.height}}" fetchpriority="high">
+              <img class="chim__poster" src="{{root}}assets/img/poster/d3-line.webp" srcset="{{root}}assets/img/poster/d3-line-700.webp 700w, {{root}}assets/img/poster/d3-line.webp 1200w" sizes="(max-width: 999px) 78vw, 40vw" alt="{{ui.chimneyAlt}}" width="{{posters.d3-line.width}}" height="{{posters.d3-line.height}}" fetchpriority="high">
               <canvas class="chim__canvas" aria-hidden="true"></canvas>
             </div>
             <div class="d3-scan" data-scan aria-hidden="true"></div>
@@ -86,7 +86,7 @@
               <span class="d3-card__n">{{n}}</span>
               <span class="d3-card__tile"><img class="d3-card__plate" src="{{root}}assets/img/plates/line-{{id}}.webp" alt="" width="{{plateLine.width}}" height="{{plateLine.height}}" loading="lazy"></span>
             </div>
-            <p class="d3-mono d3-card__k">{{ui.usuallyThe}}{{part}}</p>
+            <p class="d3-mono d3-card__k">{{ui.usuallyThe}}{{lower part}}</p>
             <h3>{{symptom}}</h3>
             <p class="d3-card__why">{{symptomWhy}}</p>
             <a class="d3-card__link" href="{{href}}"><span>{{service}}</span><span class="d3-arrow" aria-hidden="true"></span></a>
@@ -100,7 +100,7 @@
   <div class="d3-stats">
     <ul class="d3-stats__in" data-stagger>
 {{#each home.stats}}
-      <li class="reveal"><strong>{{big}}</strong><span>{{text}}</span></li>
+      <li class="reveal"><strong>{{big}}</strong> <span>{{text}}</span></li>
 {{/each}}
     </ul>
   </div>
@@ -134,7 +134,7 @@
         <figure class="d3-tile" data-tile>
           <svg class="d3-tile__draw" viewBox="0 0 610 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{{{sky kind 610 270 41 1}}}</svg>
 {{#if has}}
-          <img class="d3-tile__img" src="{{root}}assets/img/backdrops/backdrop-{{kind}}.jpg" alt="" width="1024" height="688" loading="lazy">
+          <img class="d3-tile__img" src="{{root}}assets/img/backdrops/backdrop-{{kind}}.jpg" srcset="{{root}}assets/img/backdrops/backdrop-{{kind}}-640.jpg 640w, {{root}}assets/img/backdrops/backdrop-{{kind}}.jpg 1024w" sizes="(max-width: 899px) 90vw, 44vw" alt="" width="1024" height="688" loading="lazy">
 {{/if}}
           <figcaption><p class="d3-mono d3-mono--sun">{{note}}</p><h3>{{title}}</h3></figcaption>
         </figure>

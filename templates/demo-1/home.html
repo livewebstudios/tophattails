@@ -4,7 +4,7 @@
 {{> head}}
 <meta name="theme-color" content="#0E1012">
 <link rel="preload" href="{{root}}assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="{{root}}assets/img/poster/d1-assembled.webp" type="image/webp">
+<link rel="preload" as="image" href="{{root}}assets/img/poster/d1-assembled.webp" imagesrcset="{{root}}assets/img/poster/d1-assembled-700.webp 700w, {{root}}assets/img/poster/d1-assembled.webp 1000w" imagesizes="(max-width: 767px) 60vw, 41vw" type="image/webp">
 <link rel="stylesheet" href="{{root}}shared/css/tokens.css">
 <link rel="stylesheet" href="{{root}}shared/css/base.css">
 <link rel="stylesheet" href="{{root}}shared/css/form.css">
@@ -22,14 +22,14 @@
   <section class="d1-hero" aria-labelledby="hero-h">
     <div class="d1-hero__scene" aria-hidden="true">
 {{#if backdrop.dusk}}
-      <img class="d1-hero__dusk" src="{{root}}assets/img/backdrops/backdrop-dusk.jpg" alt="" width="1344" height="576" data-fade>
+      <img class="d1-hero__dusk" src="{{root}}assets/img/backdrops/backdrop-dusk.jpg" srcset="{{root}}assets/img/backdrops/backdrop-dusk-800.jpg 800w, {{root}}assets/img/backdrops/backdrop-dusk.jpg 1344w" sizes="100vw" alt="" width="1344" height="576">
 {{/if}}
       <svg class="d1-sky d1-sky--far" data-depth="0.15" data-drift="4" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice" fill="currentColor">{{{sky "city" 1440 330 11 1}}}</svg>
       <svg class="d1-sky d1-sky--mid" data-depth="0.3" data-drift="8" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" fill="currentColor">{{{sky "suburb" 1440 300 23 0.92}}}</svg>
       <svg class="d1-sky d1-sky--near" data-depth="0.5" data-drift="12" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" fill="currentColor">{{{sky "suburb" 1440 300 5 1.25}}}</svg>
       <div class="d1-roof" data-depth="0.5" data-drift="12">
         <div class="chim d1-hero__chim" data-chim="hero">
-          <img class="chim__poster" src="{{root}}assets/img/poster/d1-assembled.webp" alt="" width="{{posters.d1-assembled.width}}" height="{{posters.d1-assembled.height}}" fetchpriority="high">
+          <img class="chim__poster" src="{{root}}assets/img/poster/d1-assembled.webp" srcset="{{root}}assets/img/poster/d1-assembled-700.webp 700w, {{root}}assets/img/poster/d1-assembled.webp 1000w" sizes="(max-width: 767px) 60vw, 41vw" alt="" width="{{posters.d1-assembled.width}}" height="{{posters.d1-assembled.height}}" fetchpriority="high">
           <canvas class="chim__canvas" aria-hidden="true"></canvas>
           <svg class="d1-smoke" viewBox="0 0 120 170" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="20">
             <path class="d1-smoke__w d1-smoke__w--1" d="M60 170 C20 130 95 110 55 70 C25 40 85 30 62 0"/>
@@ -60,7 +60,7 @@
   <div class="d1-stats">
     <ul class="wrap d1-stats__in" data-stagger>
 {{#each home.stats}}
-      <li class="reveal"><strong>{{big}}</strong><span>{{text}}</span></li>
+      <li class="reveal"><strong>{{big}}</strong> <span>{{text}}</span></li>
 {{/each}}
     </ul>
   </div>
@@ -126,7 +126,7 @@
 {{#each tilesPhoto}}
         <figure class="d1-tile d1-tile--{{kind}} reveal">
 {{#if has}}
-          <img class="d1-tile__img" src="{{root}}assets/img/backdrops/backdrop-{{kind}}.jpg" alt="" width="1024" height="688" loading="lazy">
+          <img class="d1-tile__img" src="{{root}}assets/img/backdrops/backdrop-{{kind}}.jpg" srcset="{{root}}assets/img/backdrops/backdrop-{{kind}}-640.jpg 640w, {{root}}assets/img/backdrops/backdrop-{{kind}}.jpg 1024w" sizes="(max-width: 899px) 90vw, 48vw" alt="" width="1024" height="688" loading="lazy">
 {{/if}}
 {{#eq kind "suburb"}}
           <svg class="d1-tile__sky" viewBox="0 0 700 300" preserveAspectRatio="xMidYMax slice" fill="currentColor" aria-hidden="true">{{{sky "suburb" 700 300 21 1.15}}}</svg>

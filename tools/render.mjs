@@ -19,6 +19,10 @@ if (what === 'all' || what === 'posters') {
   jobs.push(['assets/img/poster/d1-exploded', 'style=real&mode=exploded&w=1000&yaw=26&pitch=22&accent=f26a21', true]);
   jobs.push(['assets/img/poster/d2-assembled', 'style=real&mode=assembled&w=1200&yaw=-24&pitch=22&accent=b3362b', true]);
   jobs.push(['assets/img/poster/d3-line', `${D3}&mode=assembled&w=1200`, true]);
+  // smaller files of the three hero posters, picked by srcset on phones
+  jobs.push(['assets/img/poster/d1-assembled-700', 'style=real&mode=assembled&w=700&yaw=26&pitch=22&accent=f26a21', false]);
+  jobs.push(['assets/img/poster/d2-assembled-800', 'style=real&mode=assembled&w=800&yaw=-24&pitch=22&accent=b3362b', false]);
+  jobs.push(['assets/img/poster/d3-line-700', `${D3}&mode=assembled&w=700`, false]);
 }
 if (what === 'all' || what === 'plates') {
   for (const id of PARTS) {

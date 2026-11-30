@@ -19,7 +19,7 @@
 
 <meta name="theme-color" content="#F3EEE6">
 <link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="../assets/img/poster/d2-assembled.webp" type="image/webp">
+<link rel="preload" as="image" href="../assets/img/poster/d2-assembled.webp" imagesrcset="../assets/img/poster/d2-assembled-800.webp 800w, ../assets/img/poster/d2-assembled.webp 1200w" imagesizes="(max-width: 999px) 108vw, 53vw" type="image/webp">
 <link rel="stylesheet" href="../shared/css/tokens.css">
 <link rel="stylesheet" href="../shared/css/base.css">
 <link rel="stylesheet" href="../shared/css/form.css">
@@ -70,10 +70,10 @@
     <span class="d2-ghost" aria-hidden="true" data-ghost>CHIMNEY</span>
     <div class="d2-hero__art" aria-hidden="true">
       <div class="d2-arch">
-        <img class="d2-arch__img" src="../assets/img/backdrops/backdrop-suburb.jpg" alt="" width="1024" height="688" data-arch>
+        <img class="d2-arch__img" src="../assets/img/backdrops/backdrop-suburb.jpg" srcset="../assets/img/backdrops/backdrop-suburb-640.jpg 640w, ../assets/img/backdrops/backdrop-suburb.jpg 1024w" sizes="(max-width: 999px) 110vw, 54vw" alt="" width="1024" height="688" data-arch>
       </div>
       <div class="chim d2-hero__chim" data-chim="hero">
-        <img class="chim__poster" src="../assets/img/poster/d2-assembled.webp" alt="" width="1200" height="1646" fetchpriority="high">
+        <img class="chim__poster" src="../assets/img/poster/d2-assembled.webp" srcset="../assets/img/poster/d2-assembled-800.webp 800w, ../assets/img/poster/d2-assembled.webp 1200w" sizes="(max-width: 999px) 108vw, 53vw" alt="" width="1200" height="1646" fetchpriority="high">
         <canvas class="chim__canvas" aria-hidden="true"></canvas>
       </div>
     </div>
@@ -104,7 +104,7 @@
   <section class="d2-index" id="parts" aria-labelledby="parts-h">
     <div class="wrap">
       <p class="d2-sc d2-kicker">The chimney, part by part</p>
-      <div class="d2-head">
+      <div class="d2-head reveal">
         <h2 id="parts-h"><span class="d2-serif">From the top</span> <span class="d2-cond">down.</span></h2>
         <span class="d2-head__rule"></span>
         <p class="d2-sc d2-head__aside">Nine parts. Nine ways a chimney fails.</p>
@@ -114,47 +114,47 @@
         <nav class="d2-rows" aria-label="Chimney parts">
           <a class="d2-row" href="services/#caps" data-part="cap">
             <span class="d2-row__n">01</span>
-            <span class="d2-row__main"><span class="d2-row__name">Cap</span><span class="d2-row__prob">Rain, leaves and raccoons get in.</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">Cap</span> <span class="d2-row__prob">Rain, leaves and raccoons get in.</span></span>
             <span class="d2-row__svc">Chimney caps</span>
           </a>
           <a class="d2-row" href="services/#crown" data-part="crown">
             <span class="d2-row__n">02</span>
-            <span class="d2-row__main"><span class="d2-row__name">Crown</span><span class="d2-row__prob">Cracked concrete lets water into the brick.</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">Crown</span> <span class="d2-row__prob">Cracked concrete lets water into the brick.</span></span>
             <span class="d2-row__svc">Crown repair</span>
           </a>
           <a class="d2-row" href="services/#relining" data-part="liner">
             <span class="d2-row__n">03</span>
-            <span class="d2-row__main"><span class="d2-row__name">Flue liner</span><span class="d2-row__prob">Cracked tiles let heat and gas reach the house.</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">Flue liner</span> <span class="d2-row__prob">Cracked tiles let heat and gas reach the house.</span></span>
             <span class="d2-row__svc">Flue relining</span>
           </a>
           <a class="d2-row" href="services/#masonry" data-part="masonry">
             <span class="d2-row__n">04</span>
-            <span class="d2-row__main"><span class="d2-row__name">Brick and mortar</span><span class="d2-row__prob">Flaking brick, missing mortar, white stains.</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">Brick and mortar</span> <span class="d2-row__prob">Flaking brick, missing mortar, white stains.</span></span>
             <span class="d2-row__svc">Masonry and repointing</span>
           </a>
           <a class="d2-row" href="services/#leaks" data-part="flashing">
             <span class="d2-row__n">05</span>
-            <span class="d2-row__main"><span class="d2-row__name">Flashing</span><span class="d2-row__prob">A stain on the ceiling next to the chimney.</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">Flashing</span> <span class="d2-row__prob">A stain on the ceiling next to the chimney.</span></span>
             <span class="d2-row__svc">Leak repair</span>
           </a>
           <a class="d2-row" href="services/#sweeping" data-part="creosote">
             <span class="d2-row__n">06</span>
-            <span class="d2-row__main"><span class="d2-row__name">Creosote</span><span class="d2-row__prob">Black buildup is what a chimney fire burns.</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">Creosote</span> <span class="d2-row__prob">Black buildup is what a chimney fire burns.</span></span>
             <span class="d2-row__svc">Chimney sweeping</span>
           </a>
           <a class="d2-row" href="services/#inspection" data-part="smoke">
             <span class="d2-row__n">07</span>
-            <span class="d2-row__main"><span class="d2-row__name">Smoke chamber</span><span class="d2-row__prob">Damage here hides from a flashlight.</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">Smoke chamber</span> <span class="d2-row__prob">Damage here hides from a flashlight.</span></span>
             <span class="d2-row__svc">Camera inspection</span>
           </a>
           <a class="d2-row" href="services/#dampers" data-part="damper">
             <span class="d2-row__n">08</span>
-            <span class="d2-row__main"><span class="d2-row__name">Damper</span><span class="d2-row__prob">Stuck, rusted, or leaking heat all winter.</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">Damper</span> <span class="d2-row__prob">Stuck, rusted, or leaking heat all winter.</span></span>
             <span class="d2-row__svc">Top-mounted dampers</span>
           </a>
           <a class="d2-row" href="services/#firebox" data-part="firebox">
             <span class="d2-row__n">09</span>
-            <span class="d2-row__main"><span class="d2-row__name">Firebox</span><span class="d2-row__prob">Cracked firebrick and loose joints.</span></span>
+            <span class="d2-row__main"><span class="d2-row__name">Firebox</span> <span class="d2-row__prob">Cracked firebrick and loose joints.</span></span>
             <span class="d2-row__svc">Fireplace repair</span>
           </a>
         </nav>
@@ -172,7 +172,7 @@
 
   <section class="d2-work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="d2-head">
+      <div class="d2-head reveal">
         <h2 id="work-h"><span class="d2-serif">Where</span> <span class="d2-cond">Bob works.</span></h2>
         <span class="d2-head__rule"></span>
       </div>
@@ -180,15 +180,15 @@
       <div class="d2-work__grid">
         <figure class="d2-frame">
           <div class="d2-frame__ph d2-frame__ph--suburb d2-wipe">
-            <img src="../assets/img/backdrops/backdrop-suburb.jpg" alt="" width="1024" height="688" loading="lazy">
+            <img src="../assets/img/backdrops/backdrop-suburb.jpg" srcset="../assets/img/backdrops/backdrop-suburb-640.jpg 640w, ../assets/img/backdrops/backdrop-suburb.jpg 1024w" sizes="(max-width: 899px) 90vw, 30vw" alt="" width="1024" height="688" loading="lazy">
           </div>
-          <figcaption><span>The suburbs</span><i>Colonials, Tudors, capes</i></figcaption>
+          <figcaption><span>The suburbs</span> <i>Colonials, Tudors, capes</i></figcaption>
         </figure>
         <figure class="d2-frame">
           <div class="d2-frame__ph d2-frame__ph--city d2-wipe">
-            <img src="../assets/img/backdrops/backdrop-city.jpg" alt="" width="1024" height="688" loading="lazy">
+            <img src="../assets/img/backdrops/backdrop-city.jpg" srcset="../assets/img/backdrops/backdrop-city-640.jpg 640w, ../assets/img/backdrops/backdrop-city.jpg 1024w" sizes="(max-width: 899px) 90vw, 30vw" alt="" width="1024" height="688" loading="lazy">
           </div>
-          <figcaption><span>The city blocks</span><i>Row houses, multi-families</i></figcaption>
+          <figcaption><span>The city blocks</span> <i>Row houses, multi-families</i></figcaption>
         </figure>
         <figure class="d2-frame">
           <div class="d2-frame__ph d2-frame__ph--slot photo-slot d2-wipe">
@@ -290,7 +290,7 @@
       <a href="services/">SERVICES</a>
       <img class="badge-verified" src="../assets/img/verifiedsecured.png" alt="Verified and secured" width="150" height="37" loading="lazy">
     </nav>
-    <div class="site-footer__bot"><span>© 2026 Top Hat &amp; Tails Chimney</span><span>Built by Live Web Studios</span></div>
+    <div class="site-footer__bot"><span>© 2026 Top Hat &amp; Tails Chimney</span> <span>Built by Live Web Studios</span></div>
   </div>
 </footer>
 

@@ -12,6 +12,7 @@ try {
   const mobile = !!flag('mobile', false);
   const page = await browser.newPage({ width: +flag('w', mobile ? 390 : 1440), height: +flag('h', mobile ? 844 : 900), dpr: mobile ? 2 : 1, mobile, reducedMotion: !!flag('reduced', false) });
   await page.goto(`http://127.0.0.1:${port}/${route}`);
+  await page.evaluate(`window.dispatchEvent(new Event('pointermove'))`); // the 3D chimney starts on first use
   await page.wait(+flag('wait', 1800));
   const y = flag('y', null);
   if (y !== null) {
