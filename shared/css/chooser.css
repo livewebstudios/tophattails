@@ -1,0 +1,21 @@
+/* DEMO-SCAFFOLD: the chooser page. Strip with the rest of the scaffold after the pick. */
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--f-inter);--gutter:24px;--wrap:1240px;--focus:var(--brick)}
+.ch-head{padding:44px 0 28px;border-bottom:1px solid var(--bone)}
+.ch-logo{width:min(100%,300px);height:auto}
+.ch-main{padding:56px 0 96px}
+.ch-main h1{font:400 clamp(40px,6vw,76px)/1 var(--f-anton);text-transform:uppercase;letter-spacing:.01em}
+.ch-sub{margin-top:14px;color:var(--muted-on-paper);max-width:46ch}
+.ch-grid{display:grid;gap:28px;margin-top:48px}
+.ch-card{border-top:3px solid var(--ink);padding-top:18px}
+.ch-card__shot{border:1px solid var(--bone);background:var(--bone);aspect-ratio:16/9;width:100%;object-fit:cover}
+.ch-card__n{display:block;margin-top:20px;font:500 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--brick)}
+.ch-card h2{margin-top:8px;font:400 34px/1 var(--f-anton);letter-spacing:.01em}
+.ch-card p{margin-top:10px;color:var(--muted-on-paper);font-size:16px}
+.ch-links{display:flex;gap:12px;margin-top:20px}
+.ch-links a{flex:1;display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 18px;font:700 13px/1 var(--f-inter);letter-spacing:.14em;border:2px solid var(--ink)}
+.ch-links a:first-child{background:var(--ink);color:var(--paper)}
+.ch-links a:hover{background:var(--brick);border-color:var(--brick);color:var(--white)}
+@media (min-width:860px){
+  .ch-grid{grid-template-columns:repeat(3,1fr)}
+  .ch-main{padding:72px 0 120px}
+}

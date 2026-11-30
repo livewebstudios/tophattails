@@ -1,0 +1,34 @@
+{
+  "_note": "Interface strings. Each one is either dictated by the handoff or needed for accessibility. This is not the copy deck. The copy deck is site.json.",
+  "skip": "Skip to content",
+  "navLabel": "Main",
+  "partsNavLabel": "Chimney parts",
+  "partChipsLabel": "Jump to a part",
+  "footerNavLabel": "Footer",
+  "menu": "Menu",
+  "menuClose": "Close",
+  "emailSoon": "Email coming soon",
+  "shownPrefix": "Shown: ",
+  "shownDefault": "a typical masonry chimney, cut open",
+  "chimneyAlt": "A typical masonry chimney, cut open",
+  "usuallyThe": "Usually the ",
+  "scan": "Scan",
+  "partPrefix": "Part: ",
+  "ghost": "CHIMNEY",
+  "badgeAlt": "Verified and secured",
+  "honeypot": "Leave this field empty",
+  "founder": "Bob Harris",
+  "openingHours": "Mo-Fr 09:00-17:00",
+  "demos": [
+    { "id": "demo-1", "n": "1", "name": "BREAKAWAY", "line": "The logo comes to life, then the chimney comes apart in your hands." },
+    { "id": "demo-2", "n": "2", "name": "TOP TO BOTTOM", "line": "An editorial page you read from the cap down to the firebox." },
+    { "id": "demo-3", "n": "3", "name": "THE INSPECTION", "line": "A camera inspection of your chimney, and a list that starts with what you see." }
+  ],
+  "chooser": {
+    "title": "Top Hat & Tails | Three demos, Home and Services",
+    "description": "Three complete designs for Top Hat & Tails Chimney. Same copy, same brand, three different designs.",
+    "h1": "Three demos. Home and Services.",
+    "sub": "Same copy, same brand, three different designs.",
+    "previewAlt": "Preview of demo"
+  }
+}

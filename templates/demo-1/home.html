@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+{{> head}}
+<link rel="stylesheet" href="{{root}}shared/css/tokens.css">
+<link rel="stylesheet" href="{{root}}shared/css/base.css">
+</head>
+<body>
+<header><nav aria-label="{{ui.navLabel}}">{{#each navItems}}<a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a> {{/each}}</nav></header>
+<main id="main">
+  <h1>{{home.h1}}</h1>
+  <nav aria-label="{{ui.partsNavLabel}}"><ul>{{#each parts}}<li><a href="{{href}}">{{part}}: {{lower service}}</a></li>{{/each}}</ul></nav>
+</main>
+</body>
+</html>

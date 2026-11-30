@@ -1,0 +1,13 @@
+{
+  "name": "tophattails-home-demos",
+  "private": true,
+  "type": "module",
+  "description": "Three design demos for Top Hat & Tails Chimney. Static site, no dependencies.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "serve": "node tools/serve.mjs",
+    "render": "node tools/render.mjs",
+    "qa": "node tools/qa.mjs"
+  }
+}

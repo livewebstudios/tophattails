@@ -1,0 +1,175 @@
+{
+  "brand": {
+    "name": "Top Hat & Tails",
+    "tag": "Professional Chimney Service",
+    "phone": "973-450-1947",
+    "phoneHref": "tel:+19734501947",
+    "email": "EMAIL_PLACEHOLDER",
+    "address": ["105 Belmohr Street", "Belleville, NJ 07109"],
+    "hours": "Monday to Friday, 9 to 5",
+    "area": "North Jersey",
+    "footerLine": "Chimney sweeping, inspection and repair across North Jersey.",
+    "copyright": "© 2026 Top Hat & Tails Chimney",
+    "builtBy": "Built by Live Web Studios"
+  },
+  "nav": [{ "label": "HOME", "href": "home" }, { "label": "SERVICES", "href": "services" }],
+  "utility": "CSIA certified. 30+ years. Bob Harris, President, New Jersey Chimney Sweep Guild.",
+  "home": {
+    "metaTitle": "Top Hat & Tails Chimney | Sweeping, Inspection and Repair in North Jersey",
+    "metaDescription": "30+ years of chimney sweeping, camera inspections and repairs in North Jersey. CSIA-certified techs. Run by the President of the New Jersey Chimney Sweep Guild.",
+    "eyebrow": "North Jersey chimney service",
+    "h1": "We'll tell you when you don't need the work.",
+    "h1Accent": "don't need",
+    "sub": "30 years of sweeping, inspecting and repairing chimneys. CSIA-certified techs. Run by Bob Harris, President of the New Jersey Chimney Sweep Guild.",
+    "since": "Since the 1980s",
+    "ctaPrimary": "Book an inspection",
+    "ctaCall": "Call 973-450-1947",
+    "chips": ["30+ years", "CSIA certified", "NJ Chimney Sweep Guild President"],
+    "partsEyebrow": "The chimney, part by part",
+    "partsH2": { "d1": "Pick the part. See the problem.", "d2": "From the top down.", "d3": "Start with what you see." },
+    "partsSub": "Every piece of a chimney fails in its own way. Pick one and go straight to the fix on the Services page.",
+    "partsAside": "Nine parts. Nine ways a chimney fails.",
+    "pickerTitle": "What are you noticing?",
+    "pickerHint": "Tap one. The drawing shows you where.",
+    "stats": [
+      { "big": "30+ years", "text": "Family-run since the mid-1980s. Same name on the truck the whole time." },
+      { "big": "CSIA certified", "text": "Every tech holds the Chimney Safety Institute of America credential." },
+      { "big": "Guild President", "text": "Bob Harris runs the New Jersey Chimney Sweep Guild." }
+    ],
+    "reviewsEyebrow": "What customers say",
+    "reviewsH2": "Straight answers. No laundry list.",
+    "reviewsSlot": "Live Google reviews load here",
+    "statement": "30 years. CSIA-certified. The guy who runs the state guild.",
+    "statementKicker": "No upsell. No laundry list.",
+    "whereH2": "Where Bob works.",
+    "whereSub": "Single-family homes and city blocks, all over North Jersey.",
+    "whereTiles": [
+      { "title": "The suburbs", "note": "Colonials, Tudors, capes", "slot": "backdrop-suburb" },
+      { "title": "The city blocks", "note": "Row houses, multi-families", "slot": "backdrop-city" },
+      { "title": "On the job", "note": "Bob's photos go here", "placeholder": "Truck, crew, one before and after. Real ones only." }
+    ],
+    "bandH2": "Smell smoke? See a stain? Get it looked at.",
+    "confirm": ["Which of the three phone numbers is the one number", "Family-run since the mid-1980s", "Every tech is CSIA certified"]
+  },
+  "reviews": [
+    { "quote": "After he carefully inspected it, he said we didn't really need it.", "who": "Kathy B." },
+    { "quote": "Very professional and the pricing was very good.", "who": "Steve K." },
+    { "quote": "They got back to me quick and did the job without issue.", "who": "Justin E." }
+  ],
+  "form": {
+    "h2": "Book an inspection.",
+    "sub": "Tell us what you are seeing. We will call you to set a time.",
+    "fields": { "name": "Name", "phone": "Phone", "email": "Email", "town": "Town", "noticing": "What are you noticing?", "message": "Anything else we should know?" },
+    "notSure": "Not sure, just want it checked",
+    "button": "Send request",
+    "success": "Got it. We will call you to set a time.",
+    "error": "That did not go through. Call 973-450-1947 and we will take it by phone."
+  },
+  "servicesPage": {
+    "metaTitle": "Chimney Services | Caps, Crowns, Relining, Masonry, Leaks, Sweeping | Top Hat & Tails",
+    "metaDescription": "Nine chimney parts, nine ways a chimney fails, and what Top Hat & Tails does about each. Sweeping, camera inspection, relining, masonry, leak repair and more.",
+    "eyebrow": "Services",
+    "h1": "Chimney services, part by part.",
+    "sub": "Pick the part that is giving you trouble. Each one has its own section below.",
+    "labels": { "wrong": "What goes wrong", "signs": "What you will notice", "do": "What we do", "know": "Good to know" },
+    "yearlyH2": "How often should a chimney be checked?",
+    "yearly": "Once a year, even if you rarely light a fire. That is the National Fire Protection Association guideline. A chimney sits in the weather all year whether you use it or not.",
+    "confirm": ["All service copy below is a draft from the live site. Bob reviews it before launch."]
+  },
+  "parts": [
+    {
+      "id": "cap", "hash": "caps", "n": "01", "part": "Cap", "service": "Chimney caps",
+      "problem": "Rain, leaves and raccoons get in.",
+      "finding": "No cap fitted",
+      "symptom": "Animals or birds in the flue", "symptomWhy": "No cap, or a damaged one. Rain and leaves follow them in.",
+      "wrong": "The cap is the lid on your flue. Without one, or with one that is rusted or loose, rain runs straight down the chimney. So do leaves, twigs, birds, bats, squirrels and the occasional raccoon.",
+      "signs": ["Rust or holes in the cap", "Scratching or chirping in the flue", "Water in the firebox after it rains", "Smoke blowing back into the room"],
+      "do": "We measure the flue and fit a cap that matches it, in stainless steel, copper or galvanized steel. We walk you through the options and tell you which one makes sense for your chimney.",
+      "know": "A prefab chimney with a metal chase uses a chase cover instead. We replace rusted ones."
+    },
+    {
+      "id": "crown", "hash": "crown", "n": "02", "part": "Crown", "service": "Crown repair",
+      "problem": "Cracked concrete lets water into the brick.",
+      "finding": "Cracked crown",
+      "symptom": "Cracks on top of the chimney", "symptomWhy": "A cracked crown lets water run down inside the brick.",
+      "wrong": "The crown is the concrete slab that seals the top of the chimney around the flue. When it cracks, water gets in. In winter that water freezes and opens the crack a little wider every year.",
+      "signs": ["Cracks across the top of the chimney", "Pieces of concrete on the roof or the ground", "Water stains inside, near the chimney"],
+      "do": "Small cracks get sealed with a professional-grade sealant. A crown that is too far gone gets rebuilt.",
+      "know": "A crown problem and a leak problem are often the same problem. We check both."
+    },
+    {
+      "id": "liner", "hash": "relining", "n": "03", "part": "Flue liner", "service": "Flue relining",
+      "problem": "Cracked tiles let heat and gas reach the house.",
+      "finding": "Cracked tile",
+      "symptom": "Bits of tile in the firebox", "symptomWhy": "Pieces of cracked liner are falling. Stop using it until it is checked.",
+      "wrong": "The liner is the channel that carries smoke and gas out of the house. Old clay tiles crack and shift. A liner that is cracked, corroded, missing or the wrong size can leak carbon monoxide, overheat the masonry and kill the draft.",
+      "signs": ["Smoke or a smoky smell in the house", "Bits of clay tile in the firebox", "A fireplace that is harder to light and keep drawing", "A new furnace, boiler or water heater on an old flue"],
+      "do": "We look at the liner by camera and tell you plainly whether it needs a repair or a full reline. When we reline, we use stainless steel, sized to the appliance.",
+      "know": "We only install stainless steel liners. They last longer and come with a lifetime warranty.",
+      "confirm": ["Lifetime warranty wording"]
+    },
+    {
+      "id": "masonry", "hash": "masonry", "n": "04", "part": "Brick and mortar", "service": "Masonry and repointing",
+      "problem": "Flaking brick, missing mortar, white stains.",
+      "finding": "Open mortar joints",
+      "symptom": "White stains or flaking brick", "symptomWhy": "The brick is soaking up water and breaking down.",
+      "wrong": "Brick and mortar soak up water. In winter that water freezes, expands, and breaks the face off the brick and the mortar out of the joints. Left alone, a repair turns into a rebuild.",
+      "signs": ["Hairline cracks in the brick or joints", "Soft or crumbling mortar", "Brick faces flaking off", "White powdery stains on the brick"],
+      "do": "We take out the worn mortar and repoint with a mix matched to your chimney. Damaged brick gets replaced. Then we can waterproof the chimney with a sealer that keeps rain out and still lets the brick breathe.",
+      "know": "A lot of chimneys around here have stood for generations. Most can be repaired, not replaced."
+    },
+    {
+      "id": "flashing", "hash": "leaks", "n": "05", "part": "Flashing", "service": "Leak repair",
+      "problem": "A stain on the ceiling next to the chimney.",
+      "finding": "Gap at the roof line",
+      "symptom": "Water stain on the ceiling", "symptomWhy": "Water is getting in where the chimney meets the roof.",
+      "wrong": "Most chimney leaks start in one of four places: the flashing where the chimney meets the roof, the crown, the cap, or the mortar joints. Water takes the easy path, so the stain is rarely right under the leak.",
+      "signs": ["Water stains on the ceiling or wall near the chimney", "A musty smell from the fireplace", "Dripping in the firebox after it rains", "Rust streaks on the chimney or the damper"],
+      "do": "We find the source first, with a camera inside and a close look outside. Then we fix that, and only that: flashing, crown, cap, mortar or waterproofing.",
+      "know": "Sealing the wrong spot is how a small leak gets paid for twice."
+    },
+    {
+      "id": "creosote", "hash": "sweeping", "n": "06", "part": "Creosote", "service": "Chimney sweeping",
+      "problem": "Black buildup is what a chimney fire burns.",
+      "finding": "Creosote buildup",
+      "symptom": "Smoky smell, even in summer", "symptomWhy": "Buildup inside the flue. It is also what a chimney fire burns.",
+      "wrong": "Burning wood leaves creosote, a tar-like residue that sticks to the inside of the flue. Enough of it will catch fire. Leaves, nests and loose masonry block the flue the same way.",
+      "signs": ["Soot you can see in the firebox or flue", "A strong smell from the fireplace", "Smoke coming into the room when you light a fire", "More than a year since the last sweep"],
+      "do": "A CSIA-certified tech shows up on time, checks the chimney inside and out, and sweeps it with brushes and rotary equipment. A HEPA vacuum runs the whole time so the dust stays out of your house. Then we tell you what we found.",
+      "know": "Heat with oil or gas? That flue needs cleaning too, even if you have no fireplace."
+    },
+    {
+      "id": "smoke", "hash": "inspection", "n": "07", "part": "Smoke chamber", "service": "Camera inspection",
+      "problem": "Damage here hides from a flashlight.",
+      "finding": "Hairline cracks",
+      "symptom": "Buying or selling the house", "symptomWhy": "The damage that matters hides where a flashlight cannot reach.",
+      "wrong": "The smoke chamber and the inside of the flue are where the serious problems hide: hairline cracks, shifted tiles, gaps between sections, signs of an old chimney fire. A flashlight and a mirror cannot show them.",
+      "signs": ["It has been a year, however little you burn", "You are buying or selling a house", "You had a chimney fire or an insurance claim", "You are adding a stove, an insert or a new furnace"],
+      "do": "We run a video camera from the firebox to the cap. You see what we see. You get a clear written report with the footage to back it up.",
+      "know": "We follow the NFPA 211 inspection standard.",
+      "confirm": ["Written report promise. The blueprint flagged report delivery as the one recurring complaint in reviews."]
+    },
+    {
+      "id": "damper", "hash": "dampers", "n": "08", "part": "Damper", "service": "Top-mounted dampers",
+      "problem": "Stuck, rusted, or leaking heat all winter.",
+      "finding": "Rusted, will not seal",
+      "symptom": "Smoke backs up into the room", "symptomWhy": "A damper that is stuck, rusted or the wrong size.",
+      "wrong": "The old-style damper is a metal plate in the throat of the fireplace. It rarely seals all the way. It rusts. It sticks open or shut. Fixing it means working inside the chimney.",
+      "signs": ["Cold drafts near the fireplace", "A damper that will not open or close all the way", "Smoke backing up into the room"],
+      "do": "We install a damper at the top of the flue. A silicone rubber gasket gives it an airtight seal, and it doubles as a cap that keeps water, debris and animals out.",
+      "know": "A top-mounted damper is 75 to 90 percent better at stopping heat loss than a throat damper.",
+      "confirm": ["75 to 90 percent figure, source"]
+    },
+    {
+      "id": "firebox", "hash": "firebox", "n": "09", "part": "Firebox", "service": "Fireplace repair",
+      "problem": "Cracked firebrick and loose joints.",
+      "finding": "Loose firebrick",
+      "symptom": "Loose brick in the fireplace", "symptomWhy": "Cracked firebrick and open joints behind the fire.",
+      "wrong": "The firebox takes the direct heat. Over time the firebrick cracks and the joints between the bricks open up, which lets heat reach the structure behind them.",
+      "signs": ["Cracked or loose brick inside the fireplace", "Gaps in the mortar joints", "Mortar crumbs on the hearth"],
+      "do": "We replace damaged firebrick with refractory brick and repoint the joints with mortar made for the heat.",
+      "know": "If a brick moves when you push it, stop burning until it is looked at.",
+      "confirm": ["Firebox repair scope. The live site has no page for it."]
+    }
+  ]
+}

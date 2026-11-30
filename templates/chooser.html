@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- DEMO-SCAFFOLD: this whole page is the demo chooser. Strip it after the pick. -->
+<html lang="en" class="no-js">
+<head>
+{{> head}}
+<link rel="stylesheet" href="shared/css/tokens.css">
+<link rel="stylesheet" href="shared/css/base.css">
+<link rel="stylesheet" href="shared/css/chooser.css">
+</head>
+<body>
+<a class="skip" href="#main">{{ui.skip}}</a>
+<header class="ch-head">
+  <div class="wrap">
+    <img class="ch-logo" src="{{logoSrc}}" alt="{{logoAlt}}" width="2851" height="646">
+  </div>
+</header>
+<main id="main" class="ch-main">
+  <div class="wrap">
+    <h1>{{ui.chooser.h1}}</h1>
+    <p class="ch-sub">{{ui.chooser.sub}}</p>
+    <div class="ch-grid">
+{{#each demos}}
+      <article class="ch-card">
+        <img class="ch-card__shot" src="{{shot}}" alt="{{ui.chooser.previewAlt}} {{n}}, {{name}}" width="1200" height="675"{{#unless @first}} loading="lazy"{{/unless}}>
+        <span class="ch-card__n">{{n}}</span>
+        <h2>{{name}}</h2>
+        <p>{{line}}</p>
+        <div class="ch-links">
+{{#each nav}}
+{{#eq href "home"}}
+          <a href="{{home}}" target="_blank" rel="noopener">{{label}}</a>
+{{else}}
+          <a href="{{services}}" target="_blank" rel="noopener">{{label}}</a>
+{{/eq}}
+{{/each}}
+        </div>
+      </article>
+{{/each}}
+    </div>
+  </div>
+</main>
+</body>
+</html>

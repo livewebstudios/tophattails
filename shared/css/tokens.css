@@ -1,0 +1,51 @@
+/* Top Hat & Tails: brand tokens, sampled from the logo. Contrast pairs are measured in the handoff, section 4.3. */
+:root{
+  --sun:#FDC90B;
+  --lemon:#FDEE00;
+  --amber:#F8922A;
+  --ember:#F26A21;
+  --flame:#F0382E;
+  --brick:#B3362B;
+  --soot:#15171A;  --night:#0E1012;  --ink:#1B1A18;
+  --cream:#F3EEE6;  --paper:#FBF8F3;  --bone:#E7DFD2;
+  --navy:#0C2136;  --line:#BFE3FF;
+  /* logo colors, for reference only. Page accents stay ember, brick and sun. */
+  --bar:#FFD60A;  --amp:#D62B1F;
+  /* text pairs that passed measurement */
+  --white:#FFFFFF;
+  --btn-ink:#141210;       /* on ember, amber, sun, flame (display only) */
+  --on-dark:#F4F1EC;       /* body on night and soot */
+  --muted-on-dark:#B9B3AA; /* muted on soot */
+  --muted-on-paper:#5D574F;
+  --muted-on-cream:#6B655C;
+  --d3-ink:#0F1D2B;
+  --d3-muted:#55657A;
+  --d3-soft:#EEF2F6;
+  --d3-sky:#CFE0EF;
+  --d3-rule:#DFE6EE;
+  /* fonts */
+  --f-anton:"Anton","Arial Narrow",Impact,sans-serif;
+  --f-inter:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --f-playfair:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-barlow:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-mont:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* motion */
+  --ease-out:cubic-bezier(.25,.46,.45,.94);      /* power2.out */
+  --ease-inout:cubic-bezier(.65,0,.35,1);        /* power3.inOut */
+}
+
+@font-face{font-family:"Anton";font-weight:400;font-style:normal;font-display:swap;src:url(../../assets/fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(../../assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(../../assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(../../assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url(../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;font-display:swap;src:url(../../assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:swap;src:url(../../assets/fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:swap;src:url(../../assets/fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:swap;src:url(../../assets/fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:normal;font-display:swap;src:url(../../assets/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:500;font-style:normal;font-display:swap;src:url(../../assets/fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;font-style:normal;font-display:swap;src:url(../../assets/fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:700;font-style:normal;font-display:swap;src:url(../../assets/fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:800;font-style:normal;font-display:swap;src:url(../../assets/fonts/montserrat-latin-800-normal.woff2) format("woff2")}
