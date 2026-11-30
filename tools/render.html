@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Chimney render page (tooling)</title>
+<link rel="stylesheet" href="render.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script type="module">
+// Tooling page, driven by tools/render.mjs. Draws one chimney view with the shared kit and hands back a WebP.
+// Query: style=real|line  mode=assembled|exploded  w=<px>  long=<px>  yaw  pitch  accent  line  fill  lw  only=<partId>  bg=<hex>  ss=<supersample>
+import { createStage } from '../shared/js/chimney/stage.js';
+const q = new URLSearchParams(location.search);
+const hex = (k, d) => '#' + (q.get(k) || d);
+const style = q.get('style') || 'real', mode = q.get('mode') || 'assembled', only = q.get('only');
+const ss = +(q.get('ss') || 2);
+const canvas = document.getElementById('gl');
+canvas.style.width = '800px'; canvas.style.height = '800px';
+const stage = createStage(canvas, { style, yaw: +(q.get('yaw') || 26), pitch: +(q.get('pitch') || 22), accent: hex('accent', 'f26a21'), line: hex('line', '9fd3ff'), fill: hex('fill', '0f2338'), lineWidth: +(q.get('lw') || 2), pixelRatio: ss, preserve: true, shadows: style === 'real', frame: mode });
+let frame = mode;
+if (mode === 'exploded') stage.chimney.setExplode(1);
+if (only) { stage.setBounds('only', stage.chimney.isolate(only)); frame = 'only'; }
+const aspect = stage.fitAspect(frame);
+let W, H;
+if (q.get('long')) { const L = +q.get('long'); if (aspect >= 1) { W = L; H = Math.round(L / aspect); } else { H = L; W = Math.round(L * aspect); } }
+else { W = +(q.get('w') || 1200); H = Math.round(W / aspect); }
+canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+stage.stop(); stage.resize(); stage.setView({ frame, zoom: 1 }); stage.chimney.settle(); stage.renderNow();
+const out = document.createElement('canvas'); out.width = W; out.height = H; const g = out.getContext('2d');
+if (q.get('bg')) { g.fillStyle = hex('bg', 'ffffff'); g.fillRect(0, 0, W, H); }
+g.imageSmoothingQuality = 'high'; g.drawImage(canvas, 0, 0, W, H);
+const anchors = {};
+if (!only) for (const id of stage.chimney.ids) { const p = stage.project(id); anchors[id] = [+(p.x / W).toFixed(4), +(p.y / H).toFixed(4)]; }
+window.__OUT = { width: W, height: H, anchors };
+window.__WEBP = out.toDataURL('image/webp', +(q.get('q') || 0.86));
+window.__DONE = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+// shared/js/chimney/mount.js
+// Poster first. The 3D chimney loads after first paint, and only when it should.
+// No WebGL, reduced motion or Save-Data: the poster stays and Three.js is never fetched.
+const html = document.documentElement;
+
+export const env = {
+  reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  saveData: !!(navigator.connection && navigator.connection.saveData),
+  small: window.matchMedia('(max-width: 767px)').matches,
+  webgl: (() => {
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl2') || c.getContext('webgl');
+      if (!gl) return false;
+      const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); // hand the probe context back
+      return true;
+    } catch (e) { return false; }
+  })(),
+};
+export const use3D = env.webgl && !env.reduced && !env.saveData;
+html.classList.add(use3D ? 'is-3d' : 'no-3d');
+if (env.reduced) html.classList.add('is-reduced');
+
+export const idle = (timeout = 1200) => new Promise((ok) => {
+  if ('requestIdleCallback' in window) window.requestIdleCallback(() => ok(), { timeout }); else setTimeout(ok, Math.min(timeout, 300));
+});
+
+// Create the page's one stage inside a holder (.chim with a .chim__poster and a .chim__canvas).
+// Resolves to the stage, or null when the page stays on posters.
+export async function mountStage(holder, opts) {
+  if (!use3D || !holder) return null;
+  await idle(1200);
+  try {
+    const { createStage } = await import('./stage.js');
+    let canvas = holder.querySelector('.chim__canvas');
+    if (!canvas) { canvas = document.createElement('canvas'); canvas.className = 'chim__canvas'; canvas.setAttribute('aria-hidden', 'true'); holder.appendChild(canvas); }
+    const stage = createStage(canvas, opts);
+    stage.holder = holder;
+    await stage.ready;
+    holder.classList.add('is-live');
+    return stage;
+  } catch (err) {
+    console.warn('3D chimney unavailable, staying on the poster.', err);
+    html.classList.remove('is-3d'); html.classList.add('no-3d');
+    return null;
+  }
+}
+
+// Move the one canvas to another holder. The holder it leaves falls back to its poster.
+export function moveStage(stage, holder) {
+  if (!stage || stage.holder === holder) return;
+  if (stage.holder) stage.holder.classList.remove('is-live');
+  holder.appendChild(stage.canvas);
+  stage.holder = holder;
+  stage.resize();
+  stage.renderNow();
+  holder.classList.add('is-live');
+}
+
+// Anchor positions for a poster, in pixels inside the holder (object-fit: contain math).
+// Used when the page stays on posters, so labels and hotspots still land on the parts.
+export function posterAnchors(holder) {
+  const img = holder.querySelector('.chim__poster');
+  const data = JSON.parse(img.dataset.anchors || '{}');
+  const iw = Number(img.getAttribute('width')), ih = Number(img.getAttribute('height'));
+  return (id) => {
+    const r = img.getBoundingClientRect(); if (!data[id] || !r.width) return null;
+    const s = Math.min(r.width / iw, r.height / ih), w = iw * s, h = ih * s;
+    return { x: (r.width - w) / 2 + data[id][0] * w, y: (r.height - h) / 2 + data[id][1] * h };
+  };
+}

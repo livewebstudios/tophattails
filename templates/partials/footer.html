@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="wrap site-footer__in">
+    <div class="site-footer__brand">
+      <span class="logo-plate logo-plate--footer"><img class="site-footer__logo" src="{{logoSrc}}" alt="{{logoAlt}}" width="2851" height="646" loading="lazy"></span>
+      <p>{{brand.footerLine}}</p>
+    </div>
+    <address class="site-footer__col">
+{{#each brand.address}}
+      <span>{{this}}</span>
+{{/each}}
+      <span>{{brand.hours}}</span>
+    </address>
+    <div class="site-footer__col">
+      <a href="{{brand.phoneHref}}">{{brand.phone}}</a>
+{{#if emailReady}}
+      <a href="{{emailHref}}">{{emailText}}</a>
+{{else}}
+      <span>{{emailText}}</span>
+{{/if}}
+    </div>
+    <nav class="site-footer__col" aria-label="{{ui.footerNavLabel}}">
+{{#each navItems}}
+      <a href="{{href}}">{{label}}</a>
+{{/each}}
+      <img class="badge-verified" src="{{root}}assets/img/verifiedsecured.png" alt="{{ui.badgeAlt}}" width="150" height="37" loading="lazy">
+    </nav>
+    <div class="site-footer__bot"><span>{{brand.copyright}}</span><span>{{brand.builtBy}}</span></div>
+  </div>
+</footer>
