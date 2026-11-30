@@ -35,7 +35,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
   for (const f of text) {
     if (rel(f) === 'tools/check.mjs') continue; // this file has to name the phrases to look for them
     const s = fs.readFileSync(f, 'utf8'); const low = s.toLowerCase();
-    if (/—|&mdash;|&#8212;|&#x2014;/i.test(s)) hits.push(`${rel(f)}: em dash`);
+    if (s.includes(String.fromCharCode(8212)) || /&mdash;|&#8212;|&#x2014;/i.test(s)) hits.push(`${rel(f)}: em dash`);
     for (const b of banned) if (low.includes(b)) hits.push(`${rel(f)}: "${b}"`);
     // "submit" is banned as copy. The DOM event name in form.js is code, not copy, and is the one allowed use.
     const sub = low.replace(/addeventlistener\('submit'/g, '').match(/submit/g);

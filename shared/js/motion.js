@@ -38,8 +38,9 @@ export function initLenis() {
 }
 
 export function navOffset() {
-  const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'));
-  return (Number.isFinite(v) ? v : 80) + 16;
+  // read the same offset the browser uses for hash jumps (html scroll-padding-top)
+  const v = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  return Number.isFinite(v) ? v : 96;
 }
 export function scrollToY(y, instant) {
   const top = Math.max(0, y);

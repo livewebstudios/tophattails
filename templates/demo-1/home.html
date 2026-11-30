@@ -1,15 +1,166 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js d1 d1-home">
 <head>
 {{> head}}
+<meta name="theme-color" content="#0E1012">
+<link rel="preload" href="{{root}}assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{root}}assets/img/poster/d1-assembled.webp" type="image/webp">
 <link rel="stylesheet" href="{{root}}shared/css/tokens.css">
 <link rel="stylesheet" href="{{root}}shared/css/base.css">
+<link rel="stylesheet" href="{{root}}shared/css/form.css">
+<link rel="stylesheet" href="{{root}}demo-1/css/demo-1.css">
+<script type="application/ld+json">
+{{{jsonld}}}
+</script>
 </head>
 <body>
-<header><nav aria-label="{{ui.navLabel}}">{{#each navItems}}<a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a> {{/each}}</nav></header>
+<a class="skip" href="#main">{{ui.skip}}</a>
+<p class="d1-bar">{{utility}}</p>
+{{> d1-nav}}
+
 <main id="main">
-  <h1>{{home.h1}}</h1>
-  <nav aria-label="{{ui.partsNavLabel}}"><ul>{{#each parts}}<li><a href="{{href}}">{{part}}: {{lower service}}</a></li>{{/each}}</ul></nav>
+  <section class="d1-hero" aria-labelledby="hero-h">
+    <div class="d1-hero__scene" aria-hidden="true">
+{{#if backdrop.dusk}}
+      <img class="d1-hero__dusk" src="{{root}}assets/img/backdrops/backdrop-dusk.jpg" alt="" width="1344" height="576" data-fade>
+{{/if}}
+      <svg class="d1-sky d1-sky--far" data-depth="0.15" data-drift="4" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice" fill="currentColor">{{{sky "city" 1440 330 11 1}}}</svg>
+      <svg class="d1-sky d1-sky--mid" data-depth="0.3" data-drift="8" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" fill="currentColor">{{{sky "suburb" 1440 300 23 0.92}}}</svg>
+      <svg class="d1-sky d1-sky--near" data-depth="0.5" data-drift="12" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" fill="currentColor">{{{sky "suburb" 1440 300 5 1.25}}}</svg>
+      <div class="d1-roof" data-depth="0.5" data-drift="12">
+        <div class="chim d1-hero__chim" data-chim="hero">
+          <img class="chim__poster" src="{{root}}assets/img/poster/d1-assembled.webp" alt="" width="{{posters.d1-assembled.width}}" height="{{posters.d1-assembled.height}}" fetchpriority="high">
+          <canvas class="chim__canvas" aria-hidden="true"></canvas>
+          <svg class="d1-smoke" viewBox="0 0 120 170" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="20">
+            <path class="d1-smoke__w d1-smoke__w--1" d="M60 170 C20 130 95 110 55 70 C25 40 85 30 62 0"/>
+            <path class="d1-smoke__w d1-smoke__w--2" d="M52 170 C88 132 26 104 60 66 C86 38 34 26 58 0"/>
+            <path class="d1-smoke__w d1-smoke__w--3" d="M66 170 C34 138 84 112 50 78 C28 50 76 28 54 0"/>
+          </svg>
+        </div>
+        <div class="d1-roof__gable"></div>
+      </div>
+      <div class="d1-hero__ground"></div>
+    </div>
+    <div class="wrap d1-hero__copy">
+      <p class="d1-eyebrow d1-eyebrow--sun">{{home.eyebrow}}</p>
+      <h1 id="hero-h">{{{accent home.h1 home.h1Accent}}}</h1>
+      <p class="d1-hero__sub">{{home.sub}}</p>
+      <div class="d1-cta">
+        <a class="d1-btn" href="#book">{{home.ctaPrimary}}</a>
+        <a class="d1-btn d1-btn--ghost" href="{{brand.phoneHref}}">{{home.ctaCall}}</a>
+      </div>
+      <ul class="d1-chips">
+{{#each home.chips}}
+        <li>{{this}}</li>
+{{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <div class="d1-stats">
+    <ul class="wrap d1-stats__in" data-stagger>
+{{#each home.stats}}
+      <li class="reveal"><strong>{{big}}</strong><span>{{text}}</span></li>
+{{/each}}
+    </ul>
+  </div>
+
+  <section class="d1-break" id="parts" aria-labelledby="parts-h">
+    <div class="d1-break__track" data-track>
+      <div class="d1-break__mark" data-mark></div>
+      <div class="d1-break__stage" data-stage>
+        <div class="d1-break__head">
+          <div class="wrap">
+            <p class="d1-eyebrow">{{home.partsEyebrow}}</p>
+            <h2 id="parts-h">{{home.partsH2.d1}}</h2>
+            <p class="d1-break__sub">{{home.partsSub}}</p>
+          </div>
+        </div>
+        <div class="chim d1-break__chim" data-chim="break">
+          <img class="chim__poster d1-poster--asm" src="{{root}}assets/img/poster/d1-assembled.webp" alt="" width="{{posters.d1-assembled.width}}" height="{{posters.d1-assembled.height}}" loading="lazy">
+          <img class="chim__poster d1-poster--exp" src="{{root}}assets/img/poster/d1-exploded.webp" alt="{{ui.chimneyAlt}}" width="{{posters.d1-exploded.width}}" height="{{posters.d1-exploded.height}}" loading="lazy" data-anchors="{{json posters.d1-exploded.anchors}}">
+        </div>
+        <svg class="d1-leaders" data-leaders aria-hidden="true"></svg>
+        <nav class="d1-cards" aria-label="{{ui.partsNavLabel}}" data-cards>
+{{#each parts}}
+          <a class="d1-card" href="{{href}}" data-part="{{id}}">
+            <span class="d1-card__n">{{n}}</span>
+            <span class="d1-card__name">{{part}}</span>
+            <span class="d1-card__prob">{{problem}}</span>
+            <span class="d1-card__svc">{{service}}</span>
+          </a>
+{{/each}}
+        </nav>
+        <div class="d1-pill" role="group" aria-label="{{ui.partChipsLabel}}" data-pill>
+          <div class="d1-pill__dots">
+{{#each parts}}
+            <button type="button" class="d1-pill__dot" data-step="{{i}}" aria-label="{{part}}"></button>
+{{/each}}
+          </div>
+          <span class="d1-pill__name" data-pill-name data-idle="{{home.partsAside}}">{{home.partsAside}}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="d1-rev" aria-labelledby="rev-h">
+    <div class="wrap">
+      <p class="d1-eyebrow">{{home.reviewsEyebrow}}</p>
+      <h2 id="rev-h">{{home.reviewsH2}}</h2>
+      <div class="d1-rev__grid" data-stagger>
+{{#each reviews}}
+        <figure class="d1-rev__card reveal">
+          <blockquote><p>{{quote}}</p></blockquote>
+          <figcaption>{{who}}</figcaption>
+        </figure>
+{{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="d1-where" aria-labelledby="where-h">
+    <div class="wrap">
+      <h2 id="where-h">{{home.whereH2}}</h2>
+      <p class="d1-where__sub">{{home.whereSub}}</p>
+      <div class="d1-where__grid" data-stagger>
+{{#each tilesPhoto}}
+        <figure class="d1-tile d1-tile--{{kind}} reveal">
+{{#if has}}
+          <img class="d1-tile__img" src="{{root}}assets/img/backdrops/backdrop-{{kind}}.jpg" alt="" width="1024" height="688" loading="lazy">
+{{/if}}
+{{#eq kind "suburb"}}
+          <svg class="d1-tile__sky" viewBox="0 0 700 300" preserveAspectRatio="xMidYMax slice" fill="currentColor" aria-hidden="true">{{{sky "suburb" 700 300 21 1.15}}}</svg>
+{{else}}
+          <svg class="d1-tile__sky" viewBox="0 0 560 300" preserveAspectRatio="xMidYMax slice" fill="currentColor" aria-hidden="true">{{{sky "city" 560 300 9 1.05}}}</svg>
+{{/eq}}
+          <figcaption><h3>{{title}}</h3><p>{{note}}</p></figcaption>
+        </figure>
+{{/each}}
+        <div class="d1-tile d1-tile--slot photo-slot reveal">
+          <h3>{{tilePlaceholder.note}}</h3>
+          <p>{{tilePlaceholder.placeholder}}</p>
+          <p class="d1-tile__tag">{{tilePlaceholder.title}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="d1-band" aria-labelledby="band-h">
+    <div class="wrap d1-band__in">
+      <h2 id="band-h">{{home.bandH2}}</h2>
+      <div class="d1-band__act">
+        <a class="d1-btn d1-btn--black" href="#book">{{home.ctaPrimary}}</a>
+        <a class="d1-band__phone" href="{{brand.phoneHref}}">{{brand.phone}}</a>
+      </div>
+    </div>
+  </section>
+
+{{> form}}
 </main>
+{{> footer}}
+<script src="{{root}}vendor/gsap/gsap.min.js" defer></script>
+<script src="{{root}}vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="{{root}}vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="{{root}}demo-1/js/home.js"></script>
 </body>
 </html>

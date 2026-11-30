@@ -47,25 +47,27 @@ export async function mountStage(holder, opts) {
 }
 
 // Move the one canvas to another holder. The holder it leaves falls back to its poster.
-export function moveStage(stage, holder) {
+// prep() runs after the resize and before the first frame in the new holder, so the view can be set first.
+export function moveStage(stage, holder, prep) {
   if (!stage || stage.holder === holder) return;
   if (stage.holder) stage.holder.classList.remove('is-live');
   holder.appendChild(stage.canvas);
   stage.holder = holder;
   stage.resize();
+  if (prep) prep();
+  stage.chimney.settle();
   stage.renderNow();
   holder.classList.add('is-live');
 }
 
-// Anchor positions for a poster, in pixels inside the holder (object-fit: contain math).
-// Used when the page stays on posters, so labels and hotspots still land on the parts.
-export function posterAnchors(holder) {
-  const img = holder.querySelector('.chim__poster');
+// Anchor positions on a static poster <img data-anchors>, in pixels from the image box's top left
+// (object-fit: contain math). Used when the page stays on posters, so labels still land on the parts.
+export function posterAnchors(img) {
   const data = JSON.parse(img.dataset.anchors || '{}');
   const iw = Number(img.getAttribute('width')), ih = Number(img.getAttribute('height'));
   return (id) => {
     const r = img.getBoundingClientRect(); if (!data[id] || !r.width) return null;
     const s = Math.min(r.width / iw, r.height / ih), w = iw * s, h = ih * s;
-    return { x: (r.width - w) / 2 + data[id][0] * w, y: (r.height - h) / 2 + data[id][1] * h };
+    return { x: (r.width - w) / 2 + data[id][0] * w, y: (r.height - h) / 2 + data[id][1] * h, left: r.left, top: r.top };
   };
 }

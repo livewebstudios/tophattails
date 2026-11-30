@@ -7,7 +7,7 @@
 //   dim:   the page background color. Parts that are not active fade toward it.
 //
 // Returns { root, parts, anchors, ids, bounds, setExplode, setPartExplode, setActive, setHover,
-//           setScanY, setLiftDir, setFlicker, setResolution, partCenter, anchorWorld, linkIdOf,
+//           setExplodeMap, setScanY, setLiftDir, setFlicker, setResolution, partCenter, anchorWorld, linkIdOf,
 //           isolate, pickables, update, dispose }
 import * as THREE from '../../../vendor/three/three.module.min.js';
 import { LineSegments2 } from '../../../vendor/three/addons/lines/LineSegments2.js';
@@ -337,6 +337,7 @@ export function buildChimney({ style = 'real', accent = '#f26a21', line = '#9fd3
   }
   function setExplode(t) { for (const k in ex) ex[k] = t; applyTransforms(); }
   function setPartExplode(id, t) { if (id in ex) { ex[id] = t; applyTransforms(); } }
+  function setExplodeMap(map) { for (const k in map) if (k in ex) ex[k] = map[k]; applyTransforms(); }
   function setLiftDir(x, y, z) { liftDir.set(x, y, z).normalize(); applyTransforms(); }
 
   // bounds for camera fitting, measured once in each state
@@ -427,6 +428,6 @@ export function buildChimney({ style = 'real', accent = '#f26a21', line = '#9fd3
 
   settle();
   return { root, parts, anchors, ids: PART_IDS, bounds, style, fireLight, pickables,
-    setExplode, setPartExplode, setActive, setHover, setScanY, setLiftDir, setFlicker, setResolution,
+    setExplode, setPartExplode, setExplodeMap, setActive, setHover, setScanY, setLiftDir, setFlicker, setResolution,
     partCenter, anchorWorld, linkIdOf, isolate, update, settle, dispose };
 }

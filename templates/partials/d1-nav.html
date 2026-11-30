@@ -1,0 +1,28 @@
+<header class="d1-nav" data-nav>
+  <div class="d1-nav__in">
+    <nav class="d1-nav__main" aria-label="{{ui.navLabel}}">
+{{#each navItems}}
+{{#if @first}}
+      <a class="d1-nav__link" href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a>
+      <a class="d1-nav__logo logo-plate" href="{{homeHref}}"><img src="{{logoSrc}}" alt="{{logoAlt}}" width="2851" height="646"></a>
+{{else}}
+      <a class="d1-nav__link" href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a>
+{{/if}}
+{{/each}}
+    </nav>
+    <div class="d1-nav__cta">
+      <a class="d1-nav__phone" href="{{brand.phoneHref}}">{{brand.phone}}</a>
+      <a class="d1-btn d1-btn--sm" href="#book">{{home.ctaPrimary}}</a>
+    </div>
+    <button type="button" class="d1-nav__menu" aria-expanded="false" aria-controls="d1-menu" data-menu-btn data-open="{{ui.menu}}" data-close="{{ui.menuClose}}">{{ui.menu}}</button>
+  </div>
+  <div class="d1-menu" id="d1-menu" data-menu hidden>
+    <ul>
+{{#each navItems}}
+      <li><a class="d1-menu__link" href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a></li>
+{{/each}}
+    </ul>
+    <a class="d1-menu__phone" href="{{brand.phoneHref}}">{{brand.phone}}</a>
+    <a class="d1-btn" href="#book" data-menu-close>{{home.ctaPrimary}}</a>
+  </div>
+</header>

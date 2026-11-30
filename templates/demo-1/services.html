@@ -1,17 +1,81 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js d1 d1-services">
 <head>
 {{> head}}
+<meta name="theme-color" content="#0E1012">
+<link rel="preload" href="{{root}}assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}shared/css/tokens.css">
 <link rel="stylesheet" href="{{root}}shared/css/base.css">
+<link rel="stylesheet" href="{{root}}shared/css/form.css">
+<link rel="stylesheet" href="{{root}}demo-1/css/demo-1.css">
+<script type="application/ld+json">
+{{{jsonld}}}
+</script>
 </head>
 <body>
-<header><nav aria-label="{{ui.navLabel}}">{{#each navItems}}<a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a> {{/each}}</nav></header>
+<a class="skip" href="#main">{{ui.skip}}</a>
+<p class="d1-bar">{{utility}}</p>
+{{> d1-nav}}
+
 <main id="main">
-  <h1>{{servicesPage.h1}}</h1>
+  <section class="d1-svc-hero">
+    <div class="wrap">
+      <p class="d1-eyebrow d1-eyebrow--sun">{{servicesPage.eyebrow}}</p>
+      <h1>{{servicesPage.h1}}</h1>
+      <p class="d1-svc-hero__sub">{{servicesPage.sub}}</p>
+    </div>
+  </section>
+
+  <nav class="d1-strip" aria-label="{{ui.partChipsLabel}}">
+    <ol class="wrap d1-strip__in">
 {{#each parts}}
-  <section id="{{hash}}"><h2>{{service}}</h2></section>
+      <li><a href="#{{hash}}" data-chip="{{id}}"><span>{{n}}</span> {{part}}</a></li>
 {{/each}}
+    </ol>
+  </nav>
+
+  <div class="wrap d1-svc">
+    <aside class="d1-svc__rail">
+      <div class="chim d1-svc__chim" data-chim="rail">
+        <img class="chim__poster" src="{{root}}assets/img/poster/d1-assembled.webp" alt="{{ui.chimneyAlt}}" width="{{posters.d1-assembled.width}}" height="{{posters.d1-assembled.height}}" data-anchors="{{json posters.d1-assembled.anchors}}">
+        <canvas class="chim__canvas" aria-hidden="true"></canvas>
+        <span class="d1-svc__dot" data-dot aria-hidden="true"></span>
+      </div>
+    </aside>
+    <div class="d1-svc__list">
+{{#each parts}}
+      <section class="d1-sec" id="{{hash}}" data-part="{{id}}" aria-labelledby="{{hash}}-h">
+        <p class="d1-sec__n">{{n}}</p>
+        <p class="d1-sec__part">{{part}}</p>
+        <h2 id="{{hash}}-h">{{service}}</h2>
+        <div class="d1-sec__grid">
+          <div class="d1-sec__block"><h3>{{servicesPage.labels.wrong}}</h3><p>{{wrong}}</p></div>
+          <div class="d1-sec__block"><h3>{{servicesPage.labels.signs}}</h3>
+            <ul>
+{{#each signs}}
+              <li>{{this}}</li>
+{{/each}}
+            </ul>
+          </div>
+          <div class="d1-sec__block"><h3>{{servicesPage.labels.do}}</h3><p>{{do}}</p></div>
+          <div class="d1-sec__block d1-sec__block--know"><h3>{{servicesPage.labels.know}}</h3><p>{{know}}</p></div>
+        </div>
+        <a class="d1-btn" href="#book" data-noticing="{{id}}" data-no-hash>{{home.ctaPrimary}}</a>
+      </section>
+{{/each}}
+      <section class="d1-yearly" aria-labelledby="yearly-h">
+        <h2 id="yearly-h">{{servicesPage.yearlyH2}}</h2>
+        <p>{{servicesPage.yearly}}</p>
+      </section>
+    </div>
+  </div>
+
+{{> form}}
 </main>
+{{> footer}}
+<script src="{{root}}vendor/gsap/gsap.min.js" defer></script>
+<script src="{{root}}vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="{{root}}vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="{{root}}demo-1/js/services.js"></script>
 </body>
 </html>

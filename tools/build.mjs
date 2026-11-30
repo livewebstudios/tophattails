@@ -212,7 +212,7 @@ function pageData(demo, page) {
 // ---------------------------------------------------------------- write
 const written = [];
 function write(out, html) {
-  const leaks = ['[CONFIRM]', 'EMAIL_PLACEHOLDER', '{{', '}}', '—'].filter((s) => html.includes(s));
+  const leaks = ['[CONFIRM]', 'EMAIL_PLACEHOLDER', '{{', '}}', String.fromCharCode(8212)].filter((s) => html.includes(s));
   if (leaks.length) throw new Error(`${out}: leaked ${leaks.join(' ')}`);
   fs.mkdirSync(path.dirname(abs(out)), { recursive: true });
   fs.writeFileSync(abs(out), html.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n'));
