@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js d3 d3-services">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,22 +17,535 @@
 -->
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
+<meta name="theme-color" content="#0C2136">
+<link rel="preload" href="../../assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../shared/css/tokens.css">
 <link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="../../shared/css/form.css">
+<link rel="stylesheet" href="../../demo-3/css/demo-3.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "#business",
+      "name": "Top Hat & Tails",
+      "description": "30+ years of chimney sweeping, camera inspections and repairs in North Jersey. CSIA-certified techs. Run by the President of the New Jersey Chimney Sweep Guild.",
+      "telephone": "+19734501947",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "105 Belmohr Street",
+        "addressLocality": "Belleville",
+        "addressRegion": "NJ",
+        "postalCode": "07109",
+        "addressCountry": "US"
+      },
+      "openingHours": "Mo-Fr 09:00-17:00",
+      "founder": {
+        "@type": "Person",
+        "name": "Bob Harris"
+      },
+      "areaServed": "North Jersey"
+    },
+    {
+      "@type": "Service",
+      "name": "Chimney caps",
+      "serviceType": "Chimney caps",
+      "description": "We measure the flue and fit a cap that matches it, in stainless steel, copper or galvanized steel. We walk you through the options and tell you which one makes sense for your chimney.",
+      "areaServed": "North Jersey",
+      "provider": {
+        "@id": "#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Crown repair",
+      "serviceType": "Crown repair",
+      "description": "Small cracks get sealed with a professional-grade sealant. A crown that is too far gone gets rebuilt.",
+      "areaServed": "North Jersey",
+      "provider": {
+        "@id": "#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Flue relining",
+      "serviceType": "Flue relining",
+      "description": "We look at the liner by camera and tell you plainly whether it needs a repair or a full reline. When we reline, we use stainless steel, sized to the appliance.",
+      "areaServed": "North Jersey",
+      "provider": {
+        "@id": "#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Masonry and repointing",
+      "serviceType": "Masonry and repointing",
+      "description": "We take out the worn mortar and repoint with a mix matched to your chimney. Damaged brick gets replaced. Then we can waterproof the chimney with a sealer that keeps rain out and still lets the brick breathe.",
+      "areaServed": "North Jersey",
+      "provider": {
+        "@id": "#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Leak repair",
+      "serviceType": "Leak repair",
+      "description": "We find the source first, with a camera inside and a close look outside. Then we fix that, and only that: flashing, crown, cap, mortar or waterproofing.",
+      "areaServed": "North Jersey",
+      "provider": {
+        "@id": "#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Chimney sweeping",
+      "serviceType": "Chimney sweeping",
+      "description": "A CSIA-certified tech shows up on time, checks the chimney inside and out, and sweeps it with brushes and rotary equipment. A HEPA vacuum runs the whole time so the dust stays out of your house. Then we tell you what we found.",
+      "areaServed": "North Jersey",
+      "provider": {
+        "@id": "#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Camera inspection",
+      "serviceType": "Camera inspection",
+      "description": "We run a video camera from the firebox to the cap. You see what we see. You get a clear written report with the footage to back it up.",
+      "areaServed": "North Jersey",
+      "provider": {
+        "@id": "#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Top-mounted dampers",
+      "serviceType": "Top-mounted dampers",
+      "description": "We install a damper at the top of the flue. A silicone rubber gasket gives it an airtight seal, and it doubles as a cap that keeps water, debris and animals out.",
+      "areaServed": "North Jersey",
+      "provider": {
+        "@id": "#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Fireplace repair",
+      "serviceType": "Fireplace repair",
+      "description": "We replace damaged firebrick with refractory brick and repoint the joints with mortar made for the heat.",
+      "areaServed": "North Jersey",
+      "provider": {
+        "@id": "#business"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<header><nav aria-label="Main"><a href="../">HOME</a> <a href="./" aria-current="page">SERVICES</a> </nav></header>
+<a class="skip" href="#main">Skip to content</a>
+<div class="d3-util">
+  <p class="d3-util__creds">CSIA certified. 30+ years. Bob Harris, President, New Jersey Chimney Sweep Guild.</p>
+  <p class="d3-util__right"><span>North Jersey</span><a href="tel:+19734501947">973-450-1947</a></p>
+</div>
+<header class="d3-nav" data-nav>
+  <div class="d3-nav__in">
+    <a class="d3-nav__logo" href="../"><img src="../../assets/logo/26_11_30_tophattails_logo_v14_oswald_yellowbar.svg" alt="Top Hat &amp; Tails Professional Chimney Service" width="2851" height="646"></a>
+    <nav class="d3-nav__pill" aria-label="Main">
+      <a href="../">HOME</a>
+      <a href="./" aria-current="page">SERVICES</a>
+    </nav>
+    <a class="d3-nav__phone" href="tel:+19734501947">973-450-1947</a>
+    <a class="d3-btn d3-btn--navy d3-nav__book" href="#book">Book an inspection</a>
+  </div>
+</header>
+
 <main id="main">
-  <h1>Chimney services, part by part.</h1>
-  <section id="caps"><h2>Chimney caps</h2></section>
-  <section id="crown"><h2>Crown repair</h2></section>
-  <section id="relining"><h2>Flue relining</h2></section>
-  <section id="masonry"><h2>Masonry and repointing</h2></section>
-  <section id="leaks"><h2>Leak repair</h2></section>
-  <section id="sweeping"><h2>Chimney sweeping</h2></section>
-  <section id="inspection"><h2>Camera inspection</h2></section>
-  <section id="dampers"><h2>Top-mounted dampers</h2></section>
-  <section id="firebox"><h2>Fireplace repair</h2></section>
+  <section class="d3-shero">
+    <p class="d3-mono d3-mono--sun">Services</p>
+    <h1>Chimney services, part by part.</h1>
+    <p class="d3-shero__sub">Pick the part that is giving you trouble. Each one has its own section below.</p>
+    <nav class="d3-finder" aria-label="Jump to a part">
+      <p class="d3-finder__t">What are you noticing?</p>
+      <ul>
+        <li><a class="d3-chip" href="#caps" data-find="cap">Animals or birds in the flue</a></li>
+        <li><a class="d3-chip" href="#crown" data-find="crown">Cracks on top of the chimney</a></li>
+        <li><a class="d3-chip" href="#relining" data-find="liner">Bits of tile in the firebox</a></li>
+        <li><a class="d3-chip" href="#masonry" data-find="masonry">White stains or flaking brick</a></li>
+        <li><a class="d3-chip" href="#leaks" data-find="flashing">Water stain on the ceiling</a></li>
+        <li><a class="d3-chip" href="#sweeping" data-find="creosote">Smoky smell, even in summer</a></li>
+        <li><a class="d3-chip" href="#inspection" data-find="smoke">Buying or selling the house</a></li>
+        <li><a class="d3-chip" href="#dampers" data-find="damper">Smoke backs up into the room</a></li>
+        <li><a class="d3-chip" href="#firebox" data-find="firebox">Loose brick in the fireplace</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <div class="wrap d3-svc">
+    <div class="d3-svc__list">
+      <section class="d3-scard" id="caps" data-part="cap" aria-labelledby="caps-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">01</span>
+          <div class="d3-scard__title">
+            <h2 id="caps-h">Chimney caps</h2>
+            <p class="d3-mono">Part: Cap</p>
+          </div>
+          <span class="d3-scard__tile"><img src="../../assets/img/plates/line-cap.webp" alt="Cap" width="900" height="531" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">What goes wrong</h3>
+        <p class="d3-scard__lead">The cap is the lid on your flue. Without one, or with one that is rusted or loose, rain runs straight down the chimney. So do leaves, twigs, birds, bats, squirrels and the occasional raccoon.</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">What you will notice</h3>
+            <ul>
+              <li>Rust or holes in the cap</li>
+              <li>Scratching or chirping in the flue</li>
+              <li>Water in the firebox after it rains</li>
+              <li>Smoke blowing back into the room</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">What we do</h3>
+            <p>We measure the flue and fit a cap that matches it, in stainless steel, copper or galvanized steel. We walk you through the options and tell you which one makes sense for your chimney.</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">Good to know</h3>
+            <p>A prefab chimney with a metal chase uses a chase cover instead. We replace rusted ones.</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="cap" data-no-hash>Book an inspection</a>
+      </section>
+      <section class="d3-scard" id="crown" data-part="crown" aria-labelledby="crown-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">02</span>
+          <div class="d3-scard__title">
+            <h2 id="crown-h">Crown repair</h2>
+            <p class="d3-mono">Part: Crown</p>
+          </div>
+          <span class="d3-scard__tile"><img src="../../assets/img/plates/line-crown.webp" alt="Crown" width="900" height="395" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">What goes wrong</h3>
+        <p class="d3-scard__lead">The crown is the concrete slab that seals the top of the chimney around the flue. When it cracks, water gets in. In winter that water freezes and opens the crack a little wider every year.</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">What you will notice</h3>
+            <ul>
+              <li>Cracks across the top of the chimney</li>
+              <li>Pieces of concrete on the roof or the ground</li>
+              <li>Water stains inside, near the chimney</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">What we do</h3>
+            <p>Small cracks get sealed with a professional-grade sealant. A crown that is too far gone gets rebuilt.</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">Good to know</h3>
+            <p>A crown problem and a leak problem are often the same problem. We check both.</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="crown" data-no-hash>Book an inspection</a>
+      </section>
+      <section class="d3-scard" id="relining" data-part="liner" aria-labelledby="relining-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">03</span>
+          <div class="d3-scard__title">
+            <h2 id="relining-h">Flue relining</h2>
+            <p class="d3-mono">Part: Flue liner</p>
+          </div>
+          <span class="d3-scard__tile"><img src="../../assets/img/plates/line-liner.webp" alt="Flue liner" width="211" height="900" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">What goes wrong</h3>
+        <p class="d3-scard__lead">The liner is the channel that carries smoke and gas out of the house. Old clay tiles crack and shift. A liner that is cracked, corroded, missing or the wrong size can leak carbon monoxide, overheat the masonry and kill the draft.</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">What you will notice</h3>
+            <ul>
+              <li>Smoke or a smoky smell in the house</li>
+              <li>Bits of clay tile in the firebox</li>
+              <li>A fireplace that is harder to light and keep drawing</li>
+              <li>A new furnace, boiler or water heater on an old flue</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">What we do</h3>
+            <p>We look at the liner by camera and tell you plainly whether it needs a repair or a full reline. When we reline, we use stainless steel, sized to the appliance.</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">Good to know</h3>
+            <p>We only install stainless steel liners. They last longer and come with a lifetime warranty.</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="liner" data-no-hash>Book an inspection</a>
+      </section>
+      <section class="d3-scard" id="masonry" data-part="masonry" aria-labelledby="masonry-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">04</span>
+          <div class="d3-scard__title">
+            <h2 id="masonry-h">Masonry and repointing</h2>
+            <p class="d3-mono">Part: Brick and mortar</p>
+          </div>
+          <span class="d3-scard__tile"><img src="../../assets/img/plates/line-masonry.webp" alt="Brick and mortar" width="448" height="900" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">What goes wrong</h3>
+        <p class="d3-scard__lead">Brick and mortar soak up water. In winter that water freezes, expands, and breaks the face off the brick and the mortar out of the joints. Left alone, a repair turns into a rebuild.</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">What you will notice</h3>
+            <ul>
+              <li>Hairline cracks in the brick or joints</li>
+              <li>Soft or crumbling mortar</li>
+              <li>Brick faces flaking off</li>
+              <li>White powdery stains on the brick</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">What we do</h3>
+            <p>We take out the worn mortar and repoint with a mix matched to your chimney. Damaged brick gets replaced. Then we can waterproof the chimney with a sealer that keeps rain out and still lets the brick breathe.</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">Good to know</h3>
+            <p>A lot of chimneys around here have stood for generations. Most can be repaired, not replaced.</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="masonry" data-no-hash>Book an inspection</a>
+      </section>
+      <section class="d3-scard" id="leaks" data-part="flashing" aria-labelledby="leaks-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">05</span>
+          <div class="d3-scard__title">
+            <h2 id="leaks-h">Leak repair</h2>
+            <p class="d3-mono">Part: Flashing</p>
+          </div>
+          <span class="d3-scard__tile"><img src="../../assets/img/plates/line-flashing.webp" alt="Flashing" width="900" height="403" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">What goes wrong</h3>
+        <p class="d3-scard__lead">Most chimney leaks start in one of four places: the flashing where the chimney meets the roof, the crown, the cap, or the mortar joints. Water takes the easy path, so the stain is rarely right under the leak.</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">What you will notice</h3>
+            <ul>
+              <li>Water stains on the ceiling or wall near the chimney</li>
+              <li>A musty smell from the fireplace</li>
+              <li>Dripping in the firebox after it rains</li>
+              <li>Rust streaks on the chimney or the damper</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">What we do</h3>
+            <p>We find the source first, with a camera inside and a close look outside. Then we fix that, and only that: flashing, crown, cap, mortar or waterproofing.</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">Good to know</h3>
+            <p>Sealing the wrong spot is how a small leak gets paid for twice.</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="flashing" data-no-hash>Book an inspection</a>
+      </section>
+      <section class="d3-scard" id="sweeping" data-part="creosote" aria-labelledby="sweeping-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">06</span>
+          <div class="d3-scard__title">
+            <h2 id="sweeping-h">Chimney sweeping</h2>
+            <p class="d3-mono">Part: Creosote</p>
+          </div>
+          <span class="d3-scard__tile"><img src="../../assets/img/plates/line-creosote.webp" alt="Creosote" width="489" height="900" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">What goes wrong</h3>
+        <p class="d3-scard__lead">Burning wood leaves creosote, a tar-like residue that sticks to the inside of the flue. Enough of it will catch fire. Leaves, nests and loose masonry block the flue the same way.</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">What you will notice</h3>
+            <ul>
+              <li>Soot you can see in the firebox or flue</li>
+              <li>A strong smell from the fireplace</li>
+              <li>Smoke coming into the room when you light a fire</li>
+              <li>More than a year since the last sweep</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">What we do</h3>
+            <p>A CSIA-certified tech shows up on time, checks the chimney inside and out, and sweeps it with brushes and rotary equipment. A HEPA vacuum runs the whole time so the dust stays out of your house. Then we tell you what we found.</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">Good to know</h3>
+            <p>Heat with oil or gas? That flue needs cleaning too, even if you have no fireplace.</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="creosote" data-no-hash>Book an inspection</a>
+      </section>
+      <section class="d3-scard" id="inspection" data-part="smoke" aria-labelledby="inspection-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">07</span>
+          <div class="d3-scard__title">
+            <h2 id="inspection-h">Camera inspection</h2>
+            <p class="d3-mono">Part: Smoke chamber</p>
+          </div>
+          <span class="d3-scard__tile"><img src="../../assets/img/plates/line-smoke.webp" alt="Smoke chamber" width="900" height="562" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">What goes wrong</h3>
+        <p class="d3-scard__lead">The smoke chamber and the inside of the flue are where the serious problems hide: hairline cracks, shifted tiles, gaps between sections, signs of an old chimney fire. A flashlight and a mirror cannot show them.</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">What you will notice</h3>
+            <ul>
+              <li>It has been a year, however little you burn</li>
+              <li>You are buying or selling a house</li>
+              <li>You had a chimney fire or an insurance claim</li>
+              <li>You are adding a stove, an insert or a new furnace</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">What we do</h3>
+            <p>We run a video camera from the firebox to the cap. You see what we see. You get a clear written report with the footage to back it up.</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">Good to know</h3>
+            <p>We follow the NFPA 211 inspection standard.</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="smoke" data-no-hash>Book an inspection</a>
+      </section>
+      <section class="d3-scard" id="dampers" data-part="damper" aria-labelledby="dampers-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">08</span>
+          <div class="d3-scard__title">
+            <h2 id="dampers-h">Top-mounted dampers</h2>
+            <p class="d3-mono">Part: Damper</p>
+          </div>
+          <span class="d3-scard__tile"><img src="../../assets/img/plates/line-damper.webp" alt="Damper" width="900" height="412" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">What goes wrong</h3>
+        <p class="d3-scard__lead">The old-style damper is a metal plate in the throat of the fireplace. It rarely seals all the way. It rusts. It sticks open or shut. Fixing it means working inside the chimney.</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">What you will notice</h3>
+            <ul>
+              <li>Cold drafts near the fireplace</li>
+              <li>A damper that will not open or close all the way</li>
+              <li>Smoke backing up into the room</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">What we do</h3>
+            <p>We install a damper at the top of the flue. A silicone rubber gasket gives it an airtight seal, and it doubles as a cap that keeps water, debris and animals out.</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">Good to know</h3>
+            <p>A top-mounted damper is 75 to 90 percent better at stopping heat loss than a throat damper.</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="damper" data-no-hash>Book an inspection</a>
+      </section>
+      <section class="d3-scard" id="firebox" data-part="firebox" aria-labelledby="firebox-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">09</span>
+          <div class="d3-scard__title">
+            <h2 id="firebox-h">Fireplace repair</h2>
+            <p class="d3-mono">Part: Firebox</p>
+          </div>
+          <span class="d3-scard__tile"><img src="../../assets/img/plates/line-firebox.webp" alt="Firebox" width="900" height="625" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">What goes wrong</h3>
+        <p class="d3-scard__lead">The firebox takes the direct heat. Over time the firebrick cracks and the joints between the bricks open up, which lets heat reach the structure behind them.</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">What you will notice</h3>
+            <ul>
+              <li>Cracked or loose brick inside the fireplace</li>
+              <li>Gaps in the mortar joints</li>
+              <li>Mortar crumbs on the hearth</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">What we do</h3>
+            <p>We replace damaged firebrick with refractory brick and repoint the joints with mortar made for the heat.</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">Good to know</h3>
+            <p>If a brick moves when you push it, stop burning until it is looked at.</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="firebox" data-no-hash>Book an inspection</a>
+      </section>
+    </div>
+    <aside class="d3-mini" aria-hidden="true">
+      <div class="chim d3-mini__chim" data-chim="mini">
+        <img class="chim__poster" src="../../assets/img/poster/d3-line.webp" alt="" width="1200" height="1646" loading="lazy" data-anchors="{&quot;cap&quot;:[0.558,0.2053],&quot;crown&quot;:[0.6107,0.2804],&quot;liner&quot;:[0.5451,0.3148],&quot;masonry&quot;:[0.5984,0.3326],&quot;flashing&quot;:[0.5802,0.4218],&quot;creosote&quot;:[0.5164,0.5395],&quot;smoke&quot;:[0.3693,0.6615],&quot;damper&quot;:[0.4344,0.6916],&quot;firebox&quot;:[0.5328,0.8023]}">
+        <canvas class="chim__canvas" aria-hidden="true"></canvas>
+        <span class="d3-mini__dot" data-dot></span>
+      </div>
+      <p class="d3-mono d3-mini__name" data-mini-name></p>
+    </aside>
+  </div>
+
+  <div class="d3-stats">
+    <section class="d3-yearly" aria-labelledby="yearly-h">
+      <h2 id="yearly-h">How often should a chimney be checked?</h2>
+      <p>Once a year, even if you rarely light a fire. That is the National Fire Protection Association guideline. A chimney sits in the weather all year whether you use it or not.</p>
+    </section>
+  </div>
+
+<section class="book" id="book" aria-labelledby="book-h">
+  <div class="wrap book__in">
+    <div class="book__head">
+      <h2 id="book-h">Book an inspection.</h2>
+      <p>Tell us what you are seeing. We will call you to set a time.</p>
+      <p class="book__call"><a href="tel:+19734501947">Call 973-450-1947</a></p>
+    </div>
+    <form class="book__form" action="https://formspree.io/f/FORM_ID" method="POST" data-book-form>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="f-town">Town</label><input id="f-town" name="town" type="text" autocomplete="address-level2"></div>
+      <div class="field field--wide"><label for="f-noticing">What are you noticing?</label>
+        <select id="f-noticing" name="noticing">
+          <option value="Animals or birds in the flue" data-part="cap">Animals or birds in the flue</option>
+          <option value="Cracks on top of the chimney" data-part="crown">Cracks on top of the chimney</option>
+          <option value="Bits of tile in the firebox" data-part="liner">Bits of tile in the firebox</option>
+          <option value="White stains or flaking brick" data-part="masonry">White stains or flaking brick</option>
+          <option value="Water stain on the ceiling" data-part="flashing">Water stain on the ceiling</option>
+          <option value="Smoky smell, even in summer" data-part="creosote">Smoky smell, even in summer</option>
+          <option value="Buying or selling the house" data-part="smoke">Buying or selling the house</option>
+          <option value="Smoke backs up into the room" data-part="damper">Smoke backs up into the room</option>
+          <option value="Loose brick in the fireplace" data-part="firebox">Loose brick in the fireplace</option>
+          <option value="Not sure, just want it checked" data-part="none" selected>Not sure, just want it checked</option>
+        </select>
+      </div>
+      <div class="field field--wide"><label for="f-message">Anything else we should know?</label><textarea id="f-message" name="message" rows="4"></textarea></div>
+      <p class="hp" aria-hidden="true"><label for="f-gotcha">Leave this field empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></p>
+      <button class="book__send">Send request</button>
+      <p class="book__status" role="status" aria-live="polite" data-status data-success="Got it. We will call you to set a time." data-error="That did not go through. Call 973-450-1947 and we will take it by phone."></p>
+    </form>
+  </div>
+</section>
+
 </main>
+<footer class="site-footer">
+  <div class="wrap site-footer__in">
+    <div class="site-footer__brand">
+      <span class="logo-plate logo-plate--footer"><img class="site-footer__logo" src="../../assets/logo/26_11_30_tophattails_logo_v14_oswald_yellowbar.svg" alt="Top Hat &amp; Tails Professional Chimney Service" width="2851" height="646" loading="lazy"></span>
+      <p>Chimney sweeping, inspection and repair across North Jersey.</p>
+    </div>
+    <address class="site-footer__col">
+      <span>105 Belmohr Street</span>
+      <span>Belleville, NJ 07109</span>
+      <span>Monday to Friday, 9 to 5</span>
+    </address>
+    <div class="site-footer__col">
+      <a href="tel:+19734501947">973-450-1947</a>
+      <span>Email coming soon</span>
+    </div>
+    <nav class="site-footer__col" aria-label="Footer">
+      <a href="../">HOME</a>
+      <a href="./">SERVICES</a>
+      <img class="badge-verified" src="../../assets/img/verifiedsecured.png" alt="Verified and secured" width="150" height="37" loading="lazy">
+    </nav>
+    <div class="site-footer__bot"><span>© 2026 Top Hat &amp; Tails Chimney</span><span>Built by Live Web Studios</span></div>
+  </div>
+</footer>
+
+<script src="../../vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="../../demo-3/js/services.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js d3 d3-home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,14 +17,429 @@
 -->
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
+<meta name="theme-color" content="#0C2136">
+<link rel="preload" href="../assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/img/poster/d3-line.webp" type="image/webp">
 <link rel="stylesheet" href="../shared/css/tokens.css">
 <link rel="stylesheet" href="../shared/css/base.css">
+<link rel="stylesheet" href="../shared/css/anchors.css">
+<link rel="stylesheet" href="../shared/css/form.css">
+<link rel="stylesheet" href="../demo-3/css/demo-3.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "#business",
+  "name": "Top Hat & Tails",
+  "description": "30+ years of chimney sweeping, camera inspections and repairs in North Jersey. CSIA-certified techs. Run by the President of the New Jersey Chimney Sweep Guild.",
+  "telephone": "+19734501947",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "105 Belmohr Street",
+    "addressLocality": "Belleville",
+    "addressRegion": "NJ",
+    "postalCode": "07109",
+    "addressCountry": "US"
+  },
+  "openingHours": "Mo-Fr 09:00-17:00",
+  "founder": {
+    "@type": "Person",
+    "name": "Bob Harris"
+  },
+  "areaServed": "North Jersey"
+}
+</script>
 </head>
 <body>
-<header><nav aria-label="Main"><a href="./" aria-current="page">HOME</a> <a href="services/">SERVICES</a> </nav></header>
+<a class="skip" href="#main">Skip to content</a>
+<div class="d3-util">
+  <p class="d3-util__creds">CSIA certified. 30+ years. Bob Harris, President, New Jersey Chimney Sweep Guild.</p>
+  <p class="d3-util__right"><span>North Jersey</span><a href="tel:+19734501947">973-450-1947</a></p>
+</div>
+<header class="d3-nav" data-nav>
+  <div class="d3-nav__in">
+    <a class="d3-nav__logo" href="./"><img src="../assets/logo/26_11_30_tophattails_logo_v14_oswald_yellowbar.svg" alt="Top Hat &amp; Tails Professional Chimney Service" width="2851" height="646"></a>
+    <nav class="d3-nav__pill" aria-label="Main">
+      <a href="./" aria-current="page">HOME</a>
+      <a href="services/">SERVICES</a>
+    </nav>
+    <a class="d3-nav__phone" href="tel:+19734501947">973-450-1947</a>
+    <a class="d3-btn d3-btn--navy d3-nav__book" href="#book">Book an inspection</a>
+  </div>
+</header>
+
 <main id="main">
-  <h1>We'll tell you when you don't need the work.</h1>
-  <nav aria-label="Chimney parts"><ul><li><a href="services/#caps">Cap: chimney caps</a></li><li><a href="services/#crown">Crown: crown repair</a></li><li><a href="services/#relining">Flue liner: flue relining</a></li><li><a href="services/#masonry">Brick and mortar: masonry and repointing</a></li><li><a href="services/#leaks">Flashing: leak repair</a></li><li><a href="services/#sweeping">Creosote: chimney sweeping</a></li><li><a href="services/#inspection">Smoke chamber: camera inspection</a></li><li><a href="services/#dampers">Damper: top-mounted dampers</a></li><li><a href="services/#firebox">Firebox: fireplace repair</a></li></ul></nav>
+  <div class="d3-pin" data-pin>
+    <section class="d3-hero" data-hero aria-labelledby="hero-h">
+      <div class="d3-hero__copy">
+        <p class="d3-mono d3-mono--sun">North Jersey chimney service</p>
+        <h1 id="hero-h">We'll tell you when you <em>don't need</em> the work.</h1>
+        <p class="d3-hero__sub">30 years of sweeping, inspecting and repairing chimneys. CSIA-certified techs. Run by Bob Harris, President of the New Jersey Chimney Sweep Guild.</p>
+        <div class="d3-cta">
+          <a class="d3-btn" href="#book">Book an inspection</a>
+          <a class="d3-btn d3-btn--line" href="tel:+19734501947">Call 973-450-1947</a>
+        </div>
+      </div>
+      <div class="d3-run" data-run>
+        <div class="d3-stage" data-stage>
+          <div class="d3-fit" data-fit data-poster="d3-line">
+            <div class="chim d3-hero__chim" data-chim="hero">
+              <img class="chim__poster" src="../assets/img/poster/d3-line.webp" alt="A typical masonry chimney, cut open" width="1200" height="1646" fetchpriority="high">
+              <canvas class="chim__canvas" aria-hidden="true"></canvas>
+            </div>
+            <div class="d3-scan" data-scan aria-hidden="true"></div>
+            <nav class="d3-reads" aria-label="Chimney parts">
+              <a class="d3-read" href="services/#caps" data-part="cap">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">Scan 01 / Cap</span>
+                  <span class="d3-read__t">No cap fitted</span>
+                  <span class="d3-read__s">Chimney caps</span>
+                </span>
+              </a>
+              <a class="d3-read" href="services/#crown" data-part="crown">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">Scan 02 / Crown</span>
+                  <span class="d3-read__t">Cracked crown</span>
+                  <span class="d3-read__s">Crown repair</span>
+                </span>
+              </a>
+              <a class="d3-read" href="services/#relining" data-part="liner">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">Scan 03 / Flue liner</span>
+                  <span class="d3-read__t">Cracked tile</span>
+                  <span class="d3-read__s">Flue relining</span>
+                </span>
+              </a>
+              <a class="d3-read" href="services/#masonry" data-part="masonry">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">Scan 04 / Brick and mortar</span>
+                  <span class="d3-read__t">Open mortar joints</span>
+                  <span class="d3-read__s">Masonry and repointing</span>
+                </span>
+              </a>
+              <a class="d3-read" href="services/#leaks" data-part="flashing">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">Scan 05 / Flashing</span>
+                  <span class="d3-read__t">Gap at the roof line</span>
+                  <span class="d3-read__s">Leak repair</span>
+                </span>
+              </a>
+              <a class="d3-read" href="services/#sweeping" data-part="creosote">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">Scan 06 / Creosote</span>
+                  <span class="d3-read__t">Creosote buildup</span>
+                  <span class="d3-read__s">Chimney sweeping</span>
+                </span>
+              </a>
+              <a class="d3-read" href="services/#inspection" data-part="smoke">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">Scan 07 / Smoke chamber</span>
+                  <span class="d3-read__t">Hairline cracks</span>
+                  <span class="d3-read__s">Camera inspection</span>
+                </span>
+              </a>
+              <a class="d3-read" href="services/#dampers" data-part="damper">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">Scan 08 / Damper</span>
+                  <span class="d3-read__t">Rusted, will not seal</span>
+                  <span class="d3-read__s">Top-mounted dampers</span>
+                </span>
+              </a>
+              <a class="d3-read" href="services/#firebox" data-part="firebox">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">Scan 09 / Firebox</span>
+                  <span class="d3-read__t">Loose firebrick</span>
+                  <span class="d3-read__s">Fireplace repair</span>
+                </span>
+              </a>
+            </nav>
+            <ol class="d3-dims" aria-hidden="true">
+              <li data-part="cap">Cap</li>
+              <li data-part="crown">Crown</li>
+              <li data-part="liner">Flue liner</li>
+              <li data-part="flashing">Flashing</li>
+              <li data-part="creosote">Creosote</li>
+              <li data-part="smoke">Smoke chamber</li>
+              <li data-part="firebox">Firebox</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="d3-pick">
+        <div class="d3-pick__head">
+          <h2>What are you noticing?</h2>
+          <p class="d3-mono">Tap one. The drawing shows you where.</p>
+        </div>
+        <ul class="d3-pick__chips">
+          <li><a class="d3-chip" href="services/#leaks" data-pick="flashing">Water stain on the ceiling</a></li>
+          <li><a class="d3-chip" href="services/#sweeping" data-pick="creosote">Smoky smell, even in summer</a></li>
+          <li><a class="d3-chip" href="services/#caps" data-pick="cap">Animals or birds in the flue</a></li>
+          <li><a class="d3-chip" href="services/#masonry" data-pick="masonry">White stains or flaking brick</a></li>
+          <li><a class="d3-chip" href="services/#dampers" data-pick="damper">Smoke backs up into the room</a></li>
+          <li><a class="d3-chip" href="services/#inspection" data-pick="smoke">Buying or selling the house</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="d3-sym" id="parts" aria-labelledby="sym-h">
+    <div class="wrap">
+      <div class="d3-sym__head">
+        <h2 id="sym-h">Start with what <em>you see.</em></h2>
+        <p>Every piece of a chimney fails in its own way. Pick one and go straight to the fix on the Services page.</p>
+      </div>
+      <ul class="d3-grid" data-stagger>
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">01</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="../assets/img/plates/line-cap.webp" alt="" width="900" height="531" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">Usually the Cap</p>
+            <h3>Animals or birds in the flue</h3>
+            <p class="d3-card__why">No cap, or a damaged one. Rain and leaves follow them in.</p>
+            <a class="d3-card__link" href="services/#caps"><span>Chimney caps</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">02</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="../assets/img/plates/line-crown.webp" alt="" width="900" height="395" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">Usually the Crown</p>
+            <h3>Cracks on top of the chimney</h3>
+            <p class="d3-card__why">A cracked crown lets water run down inside the brick.</p>
+            <a class="d3-card__link" href="services/#crown"><span>Crown repair</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">03</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="../assets/img/plates/line-liner.webp" alt="" width="211" height="900" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">Usually the Flue liner</p>
+            <h3>Bits of tile in the firebox</h3>
+            <p class="d3-card__why">Pieces of cracked liner are falling. Stop using it until it is checked.</p>
+            <a class="d3-card__link" href="services/#relining"><span>Flue relining</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">04</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="../assets/img/plates/line-masonry.webp" alt="" width="448" height="900" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">Usually the Brick and mortar</p>
+            <h3>White stains or flaking brick</h3>
+            <p class="d3-card__why">The brick is soaking up water and breaking down.</p>
+            <a class="d3-card__link" href="services/#masonry"><span>Masonry and repointing</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">05</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="../assets/img/plates/line-flashing.webp" alt="" width="900" height="403" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">Usually the Flashing</p>
+            <h3>Water stain on the ceiling</h3>
+            <p class="d3-card__why">Water is getting in where the chimney meets the roof.</p>
+            <a class="d3-card__link" href="services/#leaks"><span>Leak repair</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">06</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="../assets/img/plates/line-creosote.webp" alt="" width="489" height="900" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">Usually the Creosote</p>
+            <h3>Smoky smell, even in summer</h3>
+            <p class="d3-card__why">Buildup inside the flue. It is also what a chimney fire burns.</p>
+            <a class="d3-card__link" href="services/#sweeping"><span>Chimney sweeping</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">07</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="../assets/img/plates/line-smoke.webp" alt="" width="900" height="562" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">Usually the Smoke chamber</p>
+            <h3>Buying or selling the house</h3>
+            <p class="d3-card__why">The damage that matters hides where a flashlight cannot reach.</p>
+            <a class="d3-card__link" href="services/#inspection"><span>Camera inspection</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">08</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="../assets/img/plates/line-damper.webp" alt="" width="900" height="412" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">Usually the Damper</p>
+            <h3>Smoke backs up into the room</h3>
+            <p class="d3-card__why">A damper that is stuck, rusted or the wrong size.</p>
+            <a class="d3-card__link" href="services/#dampers"><span>Top-mounted dampers</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">09</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="../assets/img/plates/line-firebox.webp" alt="" width="900" height="625" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">Usually the Firebox</p>
+            <h3>Loose brick in the fireplace</h3>
+            <p class="d3-card__why">Cracked firebrick and open joints behind the fire.</p>
+            <a class="d3-card__link" href="services/#firebox"><span>Fireplace repair</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="d3-stats">
+    <ul class="d3-stats__in" data-stagger>
+      <li class="reveal"><strong>30+ years</strong><span>Family-run since the mid-1980s. Same name on the truck the whole time.</span></li>
+      <li class="reveal"><strong>CSIA certified</strong><span>Every tech holds the Chimney Safety Institute of America credential.</span></li>
+      <li class="reveal"><strong>Guild President</strong><span>Bob Harris runs the New Jersey Chimney Sweep Guild.</span></li>
+    </ul>
+  </div>
+
+  <section class="d3-rev" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="d3-rev__head">
+        <div>
+          <p class="d3-mono">What customers say</p>
+          <h2 id="rev-h">Straight answers. No laundry list.</h2>
+        </div>
+        <p class="d3-slot d3-mono">Live Google reviews load here</p>
+      </div>
+      <div class="d3-rev__grid" data-stagger>
+        <figure class="d3-rev__card reveal">
+          <blockquote><p>After he carefully inspected it, he said we didn't really need it.</p></blockquote>
+          <figcaption>Kathy B.</figcaption>
+        </figure>
+        <figure class="d3-rev__card reveal">
+          <blockquote><p>Very professional and the pricing was very good.</p></blockquote>
+          <figcaption>Steve K.</figcaption>
+        </figure>
+        <figure class="d3-rev__card reveal">
+          <blockquote><p>They got back to me quick and did the job without issue.</p></blockquote>
+          <figcaption>Justin E.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="d3-where" aria-labelledby="where-h">
+    <div class="wrap">
+      <h2 id="where-h">Where Bob works.</h2>
+      <p class="d3-where__sub">Single-family homes and city blocks, all over North Jersey.</p>
+      <div class="d3-where__grid">
+        <figure class="d3-tile" data-tile>
+          <svg class="d3-tile__draw" viewBox="0 0 610 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="0" y="206" width="610" height="66"/><rect x="-20" y="209.1" width="130" height="62.9"/><polygon points="-30,209.1 45,141.7 120,209.1"/><rect x="11.2" y="112.2" width="17" height="101.4"/><rect x="8.2" y="108.2" width="23" height="5"/><polygon points="32,199.5 45,181.5 58,199.5"/><rect x="145.1" y="178.7" width="6" height="91.3"/><circle cx="167.5" cy="164.1" r="33.5"/><circle cx="136.9" cy="175.5" r="28.8"/><circle cx="131.1" cy="146.3" r="30.3"/><circle cx="137.9" cy="146.2" r="33.7"/><circle cx="127" cy="171.5" r="24.8"/><rect x="193.3" y="197.7" width="143.3" height="74.3"/><polygon points="183.3,197.7 264.9,141.5 346.6,197.7"/><rect x="227.6" y="112.6" width="17" height="90.1"/><rect x="224.6" y="108.6" width="23" height="5"/><rect x="368.8" y="199.1" width="6" height="70.9"/><circle cx="359.3" cy="167.9" r="33.4"/><circle cx="355.8" cy="180.3" r="33.3"/><circle cx="347.5" cy="173.2" r="33.8"/><circle cx="353.3" cy="187.4" r="29"/><circle cx="391.2" cy="169.9" r="33.8"/><rect x="412.8" y="213.6" width="210.7" height="58.4"/><polygon points="402.8,213.6 518.1,170.2 633.5,213.6"/><rect x="463.3" y="147.4" width="17" height="77.4"/><rect x="460.3" y="143.4" width="23" height="5"/><polygon points="505.1,211.7 518.1,193.7 531.1,211.7"/><rect x="655.8" y="201.2" width="6" height="68.8"/><circle cx="670.3" cy="167.3" r="33.4"/><circle cx="674" cy="189.8" r="27.1"/><circle cx="638.3" cy="173.1" r="22.8"/><circle cx="637.8" cy="182.6" r="23.9"/><circle cx="679.4" cy="171.7" r="32.2"/></svg>
+          <img class="d3-tile__img" src="../assets/img/backdrops/backdrop-suburb.jpg" alt="" width="1024" height="688" loading="lazy">
+          <figcaption><p class="d3-mono d3-mono--sun">Colonials, Tudors, capes</p><h3>The suburbs</h3></figcaption>
+        </figure>
+        <figure class="d3-tile" data-tile>
+          <svg class="d3-tile__draw" viewBox="0 0 610 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="0" y="206" width="610" height="66"/><rect x="-20" y="126.8" width="78" height="145.2"/><rect x="-23" y="120.8" width="84" height="7"/><rect x="35.7" y="84.9" width="13" height="41.9"/><rect x="33.7" y="81.9" width="17" height="4"/><rect x="45.1" y="82.7" width="13" height="44.1"/><rect x="43.1" y="79.7" width="17" height="4"/><rect x="37.2" y="84.7" width="13" height="42.1"/><rect x="35.2" y="81.7" width="17" height="4"/><rect x="68" y="165.7" width="98.7" height="106.3"/><rect x="65" y="159.7" width="104.7" height="7"/><rect x="96.1" y="127" width="13" height="38.7"/><rect x="94.1" y="124" width="17" height="4"/><rect x="118.6" y="137.4" width="13" height="28.2"/><rect x="116.6" y="134.4" width="17" height="4"/><rect x="103.4" y="107.7" width="28" height="30" rx="3"/><polygon points="101.4,107.7 117.4,95.7 133.4,107.7"/><rect x="105.4" y="135.7" width="3" height="32"/><rect x="126.4" y="135.7" width="3" height="32"/><rect x="176.7" y="155.1" width="86.2" height="116.9"/><rect x="173.7" y="149.1" width="92.2" height="7"/><rect x="198.6" y="117.1" width="13" height="38"/><rect x="196.6" y="114.1" width="17" height="4"/><rect x="272.9" y="167.3" width="134.7" height="104.7"/><rect x="269.9" y="161.3" width="140.7" height="7"/><rect x="323.6" y="140.8" width="13" height="26.5"/><rect x="321.6" y="137.8" width="17" height="4"/><rect x="364.9" y="122.7" width="13" height="44.6"/><rect x="362.9" y="119.7" width="17" height="4"/><polygon points="425.7,270 432.7,-30 450.7,-30 457.7,270"/><rect x="429.7" y="-35" width="24" height="6"/><rect x="467.7" y="172.5" width="143.7" height="99.5"/><rect x="464.7" y="166.5" width="149.7" height="7"/><rect x="587.7" y="149.1" width="13" height="23.3"/><rect x="585.7" y="146.1" width="17" height="4"/><rect x="517.8" y="136.1" width="13" height="36.4"/><rect x="515.8" y="133.1" width="17" height="4"/><rect x="525.5" y="114.5" width="28" height="30" rx="3"/><polygon points="523.5,114.5 539.5,102.5 555.5,114.5"/><rect x="527.5" y="142.5" width="3" height="32"/><rect x="548.5" y="142.5" width="3" height="32"/><rect x="621.4" y="66.4" width="146.6" height="205.6"/><rect x="618.4" y="60.4" width="152.6" height="7"/><rect x="661.9" y="23.1" width="13" height="43.2"/><rect x="659.9" y="20.1" width="17" height="4"/></svg>
+          <img class="d3-tile__img" src="../assets/img/backdrops/backdrop-city.jpg" alt="" width="1024" height="688" loading="lazy">
+          <figcaption><p class="d3-mono d3-mono--sun">Row houses, multi-families</p><h3>The city blocks</h3></figcaption>
+        </figure>
+        <div class="d3-tile d3-tile--slot photo-slot">
+          <h3>Bob's photos go here</h3>
+          <p class="d3-mono">Truck, crew, one before and after. Real ones only.</p>
+          <p class="d3-mono d3-tile__tag">On the job</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="d3-bandwrap">
+    <section class="d3-band reveal" aria-labelledby="band-h">
+      <h2 id="band-h">Smell smoke? See a stain? Get it looked at.</h2>
+      <div class="d3-band__act">
+        <a class="d3-btn" href="#book">Book an inspection</a>
+        <a class="d3-band__phone" href="tel:+19734501947">973-450-1947</a>
+      </div>
+    </section>
+  </div>
+
+<section class="book" id="book" aria-labelledby="book-h">
+  <div class="wrap book__in">
+    <div class="book__head">
+      <h2 id="book-h">Book an inspection.</h2>
+      <p>Tell us what you are seeing. We will call you to set a time.</p>
+      <p class="book__call"><a href="tel:+19734501947">Call 973-450-1947</a></p>
+    </div>
+    <form class="book__form" action="https://formspree.io/f/FORM_ID" method="POST" data-book-form>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="f-town">Town</label><input id="f-town" name="town" type="text" autocomplete="address-level2"></div>
+      <div class="field field--wide"><label for="f-noticing">What are you noticing?</label>
+        <select id="f-noticing" name="noticing">
+          <option value="Animals or birds in the flue" data-part="cap">Animals or birds in the flue</option>
+          <option value="Cracks on top of the chimney" data-part="crown">Cracks on top of the chimney</option>
+          <option value="Bits of tile in the firebox" data-part="liner">Bits of tile in the firebox</option>
+          <option value="White stains or flaking brick" data-part="masonry">White stains or flaking brick</option>
+          <option value="Water stain on the ceiling" data-part="flashing">Water stain on the ceiling</option>
+          <option value="Smoky smell, even in summer" data-part="creosote">Smoky smell, even in summer</option>
+          <option value="Buying or selling the house" data-part="smoke">Buying or selling the house</option>
+          <option value="Smoke backs up into the room" data-part="damper">Smoke backs up into the room</option>
+          <option value="Loose brick in the fireplace" data-part="firebox">Loose brick in the fireplace</option>
+          <option value="Not sure, just want it checked" data-part="none" selected>Not sure, just want it checked</option>
+        </select>
+      </div>
+      <div class="field field--wide"><label for="f-message">Anything else we should know?</label><textarea id="f-message" name="message" rows="4"></textarea></div>
+      <p class="hp" aria-hidden="true"><label for="f-gotcha">Leave this field empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></p>
+      <button class="book__send">Send request</button>
+      <p class="book__status" role="status" aria-live="polite" data-status data-success="Got it. We will call you to set a time." data-error="That did not go through. Call 973-450-1947 and we will take it by phone."></p>
+    </form>
+  </div>
+</section>
+
 </main>
+<footer class="site-footer">
+  <div class="wrap site-footer__in">
+    <div class="site-footer__brand">
+      <span class="logo-plate logo-plate--footer"><img class="site-footer__logo" src="../assets/logo/26_11_30_tophattails_logo_v14_oswald_yellowbar.svg" alt="Top Hat &amp; Tails Professional Chimney Service" width="2851" height="646" loading="lazy"></span>
+      <p>Chimney sweeping, inspection and repair across North Jersey.</p>
+    </div>
+    <address class="site-footer__col">
+      <span>105 Belmohr Street</span>
+      <span>Belleville, NJ 07109</span>
+      <span>Monday to Friday, 9 to 5</span>
+    </address>
+    <div class="site-footer__col">
+      <a href="tel:+19734501947">973-450-1947</a>
+      <span>Email coming soon</span>
+    </div>
+    <nav class="site-footer__col" aria-label="Footer">
+      <a href="./">HOME</a>
+      <a href="services/">SERVICES</a>
+      <img class="badge-verified" src="../assets/img/verifiedsecured.png" alt="Verified and secured" width="150" height="37" loading="lazy">
+    </nav>
+    <div class="site-footer__bot"><span>© 2026 Top Hat &amp; Tails Chimney</span><span>Built by Live Web Studios</span></div>
+  </div>
+</footer>
+
+<script src="../vendor/gsap/gsap.min.js" defer></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="../demo-3/js/home.js"></script>
 </body>
 </html>

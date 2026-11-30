@@ -1,15 +1,169 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js d3 d3-home">
 <head>
 {{> head}}
+<meta name="theme-color" content="#0C2136">
+<link rel="preload" href="{{root}}assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{root}}assets/img/poster/d3-line.webp" type="image/webp">
 <link rel="stylesheet" href="{{root}}shared/css/tokens.css">
 <link rel="stylesheet" href="{{root}}shared/css/base.css">
+<link rel="stylesheet" href="{{root}}shared/css/anchors.css">
+<link rel="stylesheet" href="{{root}}shared/css/form.css">
+<link rel="stylesheet" href="{{root}}demo-3/css/demo-3.css">
+<script type="application/ld+json">
+{{{jsonld}}}
+</script>
 </head>
 <body>
-<header><nav aria-label="{{ui.navLabel}}">{{#each navItems}}<a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a> {{/each}}</nav></header>
+<a class="skip" href="#main">{{ui.skip}}</a>
+{{> d3-nav}}
+
 <main id="main">
-  <h1>{{home.h1}}</h1>
-  <nav aria-label="{{ui.partsNavLabel}}"><ul>{{#each parts}}<li><a href="{{href}}">{{part}}: {{lower service}}</a></li>{{/each}}</ul></nav>
+  <div class="d3-pin" data-pin>
+    <section class="d3-hero" data-hero aria-labelledby="hero-h">
+      <div class="d3-hero__copy">
+        <p class="d3-mono d3-mono--sun">{{home.eyebrow}}</p>
+        <h1 id="hero-h">{{{accent home.h1 home.h1Accent}}}</h1>
+        <p class="d3-hero__sub">{{home.sub}}</p>
+        <div class="d3-cta">
+          <a class="d3-btn" href="#book">{{home.ctaPrimary}}</a>
+          <a class="d3-btn d3-btn--line" href="{{brand.phoneHref}}">{{home.ctaCall}}</a>
+        </div>
+      </div>
+      <div class="d3-run" data-run>
+        <div class="d3-stage" data-stage>
+          <div class="d3-fit" data-fit data-poster="d3-line">
+            <div class="chim d3-hero__chim" data-chim="hero">
+              <img class="chim__poster" src="{{root}}assets/img/poster/d3-line.webp" alt="{{ui.chimneyAlt}}" width="{{posters.d3-line.width}}" height="{{posters.d3-line.height}}" fetchpriority="high">
+              <canvas class="chim__canvas" aria-hidden="true"></canvas>
+            </div>
+            <div class="d3-scan" data-scan aria-hidden="true"></div>
+            <nav class="d3-reads" aria-label="{{ui.partsNavLabel}}">
+{{#each parts}}
+              <a class="d3-read" href="{{href}}" data-part="{{id}}">
+                <span class="d3-read__dot"></span>
+                <span class="d3-read__card">
+                  <span class="d3-read__k">{{ui.scan}} {{n}} / {{part}}</span>
+                  <span class="d3-read__t">{{finding}}</span>
+                  <span class="d3-read__s">{{service}}</span>
+                </span>
+              </a>
+{{/each}}
+            </nav>
+            <ol class="d3-dims" aria-hidden="true">
+{{#each dims}}
+              <li data-part="{{id}}">{{part}}</li>
+{{/each}}
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="d3-pick">
+        <div class="d3-pick__head">
+          <h2>{{home.pickerTitle}}</h2>
+          <p class="d3-mono">{{home.pickerHint}}</p>
+        </div>
+        <ul class="d3-pick__chips">
+{{#each picker}}
+          <li><a class="d3-chip" href="{{href}}" data-pick="{{id}}">{{symptom}}</a></li>
+{{/each}}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="d3-sym" id="parts" aria-labelledby="sym-h">
+    <div class="wrap">
+      <div class="d3-sym__head">
+        <h2 id="sym-h">{{{accent home.partsH2.d3 "you see."}}}</h2>
+        <p>{{home.partsSub}}</p>
+      </div>
+      <ul class="d3-grid" data-stagger>
+{{#each parts}}
+        <li class="reveal">
+          <article class="d3-card" data-tilt>
+            <div class="d3-card__top">
+              <span class="d3-card__n">{{n}}</span>
+              <span class="d3-card__tile"><img class="d3-card__plate" src="{{root}}assets/img/plates/line-{{id}}.webp" alt="" width="{{plateLine.width}}" height="{{plateLine.height}}" loading="lazy"></span>
+            </div>
+            <p class="d3-mono d3-card__k">{{ui.usuallyThe}}{{part}}</p>
+            <h3>{{symptom}}</h3>
+            <p class="d3-card__why">{{symptomWhy}}</p>
+            <a class="d3-card__link" href="{{href}}"><span>{{service}}</span><span class="d3-arrow" aria-hidden="true"></span></a>
+          </article>
+        </li>
+{{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <div class="d3-stats">
+    <ul class="d3-stats__in" data-stagger>
+{{#each home.stats}}
+      <li class="reveal"><strong>{{big}}</strong><span>{{text}}</span></li>
+{{/each}}
+    </ul>
+  </div>
+
+  <section class="d3-rev" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="d3-rev__head">
+        <div>
+          <p class="d3-mono">{{home.reviewsEyebrow}}</p>
+          <h2 id="rev-h">{{home.reviewsH2}}</h2>
+        </div>
+        <p class="d3-slot d3-mono">{{home.reviewsSlot}}</p>
+      </div>
+      <div class="d3-rev__grid" data-stagger>
+{{#each reviews}}
+        <figure class="d3-rev__card reveal">
+          <blockquote><p>{{quote}}</p></blockquote>
+          <figcaption>{{who}}</figcaption>
+        </figure>
+{{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="d3-where" aria-labelledby="where-h">
+    <div class="wrap">
+      <h2 id="where-h">{{home.whereH2}}</h2>
+      <p class="d3-where__sub">{{home.whereSub}}</p>
+      <div class="d3-where__grid">
+{{#each tilesPhoto}}
+        <figure class="d3-tile" data-tile>
+          <svg class="d3-tile__draw" viewBox="0 0 610 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{{{sky kind 610 270 41 1}}}</svg>
+{{#if has}}
+          <img class="d3-tile__img" src="{{root}}assets/img/backdrops/backdrop-{{kind}}.jpg" alt="" width="1024" height="688" loading="lazy">
+{{/if}}
+          <figcaption><p class="d3-mono d3-mono--sun">{{note}}</p><h3>{{title}}</h3></figcaption>
+        </figure>
+{{/each}}
+        <div class="d3-tile d3-tile--slot photo-slot">
+          <h3>{{tilePlaceholder.note}}</h3>
+          <p class="d3-mono">{{tilePlaceholder.placeholder}}</p>
+          <p class="d3-mono d3-tile__tag">{{tilePlaceholder.title}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="d3-bandwrap">
+    <section class="d3-band reveal" aria-labelledby="band-h">
+      <h2 id="band-h">{{home.bandH2}}</h2>
+      <div class="d3-band__act">
+        <a class="d3-btn" href="#book">{{home.ctaPrimary}}</a>
+        <a class="d3-band__phone" href="{{brand.phoneHref}}">{{brand.phone}}</a>
+      </div>
+    </section>
+  </div>
+
+{{> form}}
 </main>
+{{> footer}}
+<script src="{{root}}vendor/gsap/gsap.min.js" defer></script>
+<script src="{{root}}vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="{{root}}vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="{{root}}demo-3/js/home.js"></script>
 </body>
 </html>

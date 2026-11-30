@@ -36,6 +36,7 @@ export async function mountStage(holder, opts) {
     if (!canvas) { canvas = document.createElement('canvas'); canvas.className = 'chim__canvas'; canvas.setAttribute('aria-hidden', 'true'); holder.appendChild(canvas); }
     const stage = createStage(canvas, opts);
     stage.holder = holder;
+    window.__tht = { stage }; // handle for tools/qa.mjs (pause the loop, read state). Not used by the pages.
     await stage.ready;
     holder.classList.add('is-live');
     return stage;

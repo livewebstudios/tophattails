@@ -1,17 +1,93 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js d3 d3-services">
 <head>
 {{> head}}
+<meta name="theme-color" content="#0C2136">
+<link rel="preload" href="{{root}}assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}shared/css/tokens.css">
 <link rel="stylesheet" href="{{root}}shared/css/base.css">
+<link rel="stylesheet" href="{{root}}shared/css/form.css">
+<link rel="stylesheet" href="{{root}}demo-3/css/demo-3.css">
+<script type="application/ld+json">
+{{{jsonld}}}
+</script>
 </head>
 <body>
-<header><nav aria-label="{{ui.navLabel}}">{{#each navItems}}<a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a> {{/each}}</nav></header>
+<a class="skip" href="#main">{{ui.skip}}</a>
+{{> d3-nav}}
+
 <main id="main">
-  <h1>{{servicesPage.h1}}</h1>
+  <section class="d3-shero">
+    <p class="d3-mono d3-mono--sun">{{servicesPage.eyebrow}}</p>
+    <h1>{{servicesPage.h1}}</h1>
+    <p class="d3-shero__sub">{{servicesPage.sub}}</p>
+    <nav class="d3-finder" aria-label="{{ui.partChipsLabel}}">
+      <p class="d3-finder__t">{{home.pickerTitle}}</p>
+      <ul>
 {{#each parts}}
-  <section id="{{hash}}"><h2>{{service}}</h2></section>
+        <li><a class="d3-chip" href="#{{hash}}" data-find="{{id}}">{{symptom}}</a></li>
 {{/each}}
+      </ul>
+    </nav>
+  </section>
+
+  <div class="wrap d3-svc">
+    <div class="d3-svc__list">
+{{#each parts}}
+      <section class="d3-scard" id="{{hash}}" data-part="{{id}}" aria-labelledby="{{hash}}-h">
+        <div class="d3-scard__head">
+          <span class="d3-card__n">{{n}}</span>
+          <div class="d3-scard__title">
+            <h2 id="{{hash}}-h">{{service}}</h2>
+            <p class="d3-mono">{{ui.partPrefix}}{{part}}</p>
+          </div>
+          <span class="d3-scard__tile"><img src="{{root}}assets/img/plates/line-{{id}}.webp" alt="{{part}}" width="{{plateLine.width}}" height="{{plateLine.height}}" loading="lazy"></span>
+        </div>
+        <h3 class="d3-mono">{{servicesPage.labels.wrong}}</h3>
+        <p class="d3-scard__lead">{{wrong}}</p>
+        <div class="d3-scard__cols">
+          <div>
+            <h3 class="d3-mono">{{servicesPage.labels.signs}}</h3>
+            <ul>
+{{#each signs}}
+              <li>{{this}}</li>
+{{/each}}
+            </ul>
+          </div>
+          <div>
+            <h3 class="d3-mono">{{servicesPage.labels.do}}</h3>
+            <p>{{do}}</p>
+          </div>
+          <div>
+            <h3 class="d3-mono">{{servicesPage.labels.know}}</h3>
+            <p>{{know}}</p>
+          </div>
+        </div>
+        <a class="d3-btn" href="#book" data-noticing="{{id}}" data-no-hash>{{home.ctaPrimary}}</a>
+      </section>
+{{/each}}
+    </div>
+    <aside class="d3-mini" aria-hidden="true">
+      <div class="chim d3-mini__chim" data-chim="mini">
+        <img class="chim__poster" src="{{root}}assets/img/poster/d3-line.webp" alt="" width="{{posters.d3-line.width}}" height="{{posters.d3-line.height}}" loading="lazy" data-anchors="{{json posters.d3-line.anchors}}">
+        <canvas class="chim__canvas" aria-hidden="true"></canvas>
+        <span class="d3-mini__dot" data-dot></span>
+      </div>
+      <p class="d3-mono d3-mini__name" data-mini-name></p>
+    </aside>
+  </div>
+
+  <div class="d3-stats">
+    <section class="d3-yearly" aria-labelledby="yearly-h">
+      <h2 id="yearly-h">{{servicesPage.yearlyH2}}</h2>
+      <p>{{servicesPage.yearly}}</p>
+    </section>
+  </div>
+
+{{> form}}
 </main>
+{{> footer}}
+<script src="{{root}}vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="{{root}}demo-3/js/services.js"></script>
 </body>
 </html>

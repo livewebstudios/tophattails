@@ -1,0 +1,16 @@
+<div class="d3-util">
+  <p class="d3-util__creds">{{utility}}</p>
+  <p class="d3-util__right"><span>{{brand.area}}</span><a href="{{brand.phoneHref}}">{{brand.phone}}</a></p>
+</div>
+<header class="d3-nav" data-nav>
+  <div class="d3-nav__in">
+    <a class="d3-nav__logo" href="{{homeHref}}"><img src="{{logoSrc}}" alt="{{logoAlt}}" width="2851" height="646"></a>
+    <nav class="d3-nav__pill" aria-label="{{ui.navLabel}}">
+{{#each navItems}}
+      <a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a>
+{{/each}}
+    </nav>
+    <a class="d3-nav__phone" href="{{brand.phoneHref}}">{{brand.phone}}</a>
+    <a class="d3-btn d3-btn--navy d3-nav__book" href="#book">{{home.ctaPrimary}}</a>
+  </div>
+</header>

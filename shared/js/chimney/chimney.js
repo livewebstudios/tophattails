@@ -100,16 +100,17 @@ export function buildChimney({ style = 'real', accent = '#f26a21', line = '#9fd3
 
   // ---------- materials ----------
   const scanY = { value: -1e9 };
+  const scanBase = { value: 0 }; // how much accent the cut faces keep below the scan line
   const fillColorU = { value: FILL };
   function sectionLine() {
     // line style cut face. Shows the accent only above the scan height (everywhere when no scan is set).
     const m = new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.9, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
     m.onBeforeCompile = (sh) => {
-      sh.uniforms.uScanY = scanY; sh.uniforms.uFill = fillColorU;
+      sh.uniforms.uScanY = scanY; sh.uniforms.uScanBase = scanBase; sh.uniforms.uFill = fillColorU;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vWorldY;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWorldY = (modelMatrix * vec4(transformed, 1.0)).y;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vWorldY;\nuniform float uScanY;\nuniform vec3 uFill;')
-        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(uFill, diffuseColor.rgb, step(uScanY, vWorldY));');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vWorldY;\nuniform float uScanY;\nuniform float uScanBase;\nuniform vec3 uFill;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(uFill, diffuseColor.rgb, max(step(uScanY, vWorldY), uScanBase));');
     };
     m.customProgramCacheKey = () => 'tht-section-scan';
     return own(m, 'section');
@@ -374,7 +375,7 @@ export function buildChimney({ style = 'real', accent = '#f26a21', line = '#9fd3
   }
   function setActive(id, o = {}) { activeId = id || null; activeLift = o.lift || 0; retarget(); if (o.instant) settle(); }
   function setHover(id) { if (hoverId === (id || null)) return; hoverId = id || null; retarget(); }
-  function setScanY(y) { scanY.value = (y === null || y === undefined) ? -1e9 : y; }
+  function setScanY(y, base = 0) { scanY.value = (y === null || y === undefined) ? -1e9 : y; scanBase.value = base; }
   function setFlicker(on) { flicker = !!on && !!fireLight; if (!flicker && fireLight) fireLight.intensity = 9 * buckets.firebox.pres; }
   function setResolution(w, h) { for (const b of Object.values(buckets)) if (b.lineMat) b.lineMat.resolution.set(w, h); }
 
