@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js d2 d2-home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,14 +17,286 @@
 -->
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
+<meta name="theme-color" content="#F3EEE6">
+<link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/img/poster/d2-assembled.webp" type="image/webp">
 <link rel="stylesheet" href="../shared/css/tokens.css">
 <link rel="stylesheet" href="../shared/css/base.css">
+<link rel="stylesheet" href="../shared/css/form.css">
+<link rel="stylesheet" href="../demo-2/css/demo-2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "#business",
+  "name": "Top Hat & Tails",
+  "description": "30+ years of chimney sweeping, camera inspections and repairs in North Jersey. CSIA-certified techs. Run by the President of the New Jersey Chimney Sweep Guild.",
+  "telephone": "+19734501947",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "105 Belmohr Street",
+    "addressLocality": "Belleville",
+    "addressRegion": "NJ",
+    "postalCode": "07109",
+    "addressCountry": "US"
+  },
+  "openingHours": "Mo-Fr 09:00-17:00",
+  "founder": {
+    "@type": "Person",
+    "name": "Bob Harris"
+  },
+  "areaServed": "North Jersey"
+}
+</script>
 </head>
 <body>
-<header><nav aria-label="Main"><a href="./" aria-current="page">HOME</a> <a href="services/">SERVICES</a> </nav></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="d2-nav" data-nav>
+  <div class="d2-nav__in">
+    <a class="d2-nav__logo" href="./"><img src="../assets/logo/26_11_30_tophattails_logo_v14_oswald_yellowbar.svg" alt="Top Hat &amp; Tails Professional Chimney Service" width="2851" height="646"></a>
+    <nav class="d2-nav__links" aria-label="Main">
+      <a href="./" aria-current="page">HOME</a>
+      <a href="services/">SERVICES</a>
+    </nav>
+    <div class="d2-nav__cta">
+      <a class="d2-nav__phone" href="tel:+19734501947">973-450-1947</a>
+      <a class="d2-btn d2-btn--sm" href="#book">Book an inspection</a>
+    </div>
+  </div>
+</header>
+
 <main id="main">
-  <h1>We'll tell you when you don't need the work.</h1>
-  <nav aria-label="Chimney parts"><ul><li><a href="services/#caps">Cap: chimney caps</a></li><li><a href="services/#crown">Crown: crown repair</a></li><li><a href="services/#relining">Flue liner: flue relining</a></li><li><a href="services/#masonry">Brick and mortar: masonry and repointing</a></li><li><a href="services/#leaks">Flashing: leak repair</a></li><li><a href="services/#sweeping">Creosote: chimney sweeping</a></li><li><a href="services/#inspection">Smoke chamber: camera inspection</a></li><li><a href="services/#dampers">Damper: top-mounted dampers</a></li><li><a href="services/#firebox">Firebox: fireplace repair</a></li></ul></nav>
+  <section class="d2-hero" aria-labelledby="hero-h">
+    <span class="d2-ghost" aria-hidden="true" data-ghost>CHIMNEY</span>
+    <div class="d2-hero__art" aria-hidden="true">
+      <div class="d2-arch">
+        <img class="d2-arch__img" src="../assets/img/backdrops/backdrop-suburb.jpg" alt="" width="1024" height="688" data-arch>
+      </div>
+      <div class="chim d2-hero__chim" data-chim="hero">
+        <img class="chim__poster" src="../assets/img/poster/d2-assembled.webp" alt="" width="1200" height="1646" fetchpriority="high">
+        <canvas class="chim__canvas" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="wrap d2-hero__in">
+      <div class="d2-hero__copy">
+        <p class="d2-sc">North Jersey chimney service</p>
+        <h1 id="hero-h"><span class="d2-serif">We'll tell you when</span> <span class="d2-cond">you <em>don't need</em> the work.</span></h1>
+        <p class="d2-hero__sub">30 years of sweeping, inspecting and repairing chimneys. CSIA-certified techs. Run by Bob Harris, President of the New Jersey Chimney Sweep Guild.</p>
+        <div class="d2-cta">
+          <a class="d2-btn" href="#book">Book an inspection</a>
+          <a class="d2-link" href="tel:+19734501947">Call 973-450-1947</a>
+        </div>
+        <p class="d2-since">Since the 1980s</p>
+      </div>
+      <ul class="d2-cred">
+        <li>30+ years</li>
+        <li>CSIA certified</li>
+        <li>NJ Chimney Sweep Guild President</li>
+      </ul>
+      <div class="d2-pip photo-slot">
+        <strong>Bob's photos go here</strong>
+        <span>Truck, crew, one before and after. Real ones only.</span>
+      </div>
+      <p class="d2-caption d2-caption--hero">Shown: <span data-shown data-default="a typical masonry chimney, cut open">a typical masonry chimney, cut open</span></p>
+    </div>
+  </section>
+
+  <section class="d2-index" id="parts" aria-labelledby="parts-h">
+    <div class="wrap">
+      <p class="d2-sc d2-kicker">The chimney, part by part</p>
+      <div class="d2-head">
+        <h2 id="parts-h"><span class="d2-serif">From the top</span> <span class="d2-cond">down.</span></h2>
+        <span class="d2-head__rule"></span>
+        <p class="d2-sc d2-head__aside">Nine parts. Nine ways a chimney fails.</p>
+      </div>
+      <p class="d2-index__sub">Every piece of a chimney fails in its own way. Pick one and go straight to the fix on the Services page.</p>
+      <div class="d2-index__body" data-index>
+        <nav class="d2-rows" aria-label="Chimney parts">
+          <a class="d2-row" href="services/#caps" data-part="cap">
+            <span class="d2-row__n">01</span>
+            <span class="d2-row__main"><span class="d2-row__name">Cap</span><span class="d2-row__prob">Rain, leaves and raccoons get in.</span></span>
+            <span class="d2-row__svc">Chimney caps</span>
+          </a>
+          <a class="d2-row" href="services/#crown" data-part="crown">
+            <span class="d2-row__n">02</span>
+            <span class="d2-row__main"><span class="d2-row__name">Crown</span><span class="d2-row__prob">Cracked concrete lets water into the brick.</span></span>
+            <span class="d2-row__svc">Crown repair</span>
+          </a>
+          <a class="d2-row" href="services/#relining" data-part="liner">
+            <span class="d2-row__n">03</span>
+            <span class="d2-row__main"><span class="d2-row__name">Flue liner</span><span class="d2-row__prob">Cracked tiles let heat and gas reach the house.</span></span>
+            <span class="d2-row__svc">Flue relining</span>
+          </a>
+          <a class="d2-row" href="services/#masonry" data-part="masonry">
+            <span class="d2-row__n">04</span>
+            <span class="d2-row__main"><span class="d2-row__name">Brick and mortar</span><span class="d2-row__prob">Flaking brick, missing mortar, white stains.</span></span>
+            <span class="d2-row__svc">Masonry and repointing</span>
+          </a>
+          <a class="d2-row" href="services/#leaks" data-part="flashing">
+            <span class="d2-row__n">05</span>
+            <span class="d2-row__main"><span class="d2-row__name">Flashing</span><span class="d2-row__prob">A stain on the ceiling next to the chimney.</span></span>
+            <span class="d2-row__svc">Leak repair</span>
+          </a>
+          <a class="d2-row" href="services/#sweeping" data-part="creosote">
+            <span class="d2-row__n">06</span>
+            <span class="d2-row__main"><span class="d2-row__name">Creosote</span><span class="d2-row__prob">Black buildup is what a chimney fire burns.</span></span>
+            <span class="d2-row__svc">Chimney sweeping</span>
+          </a>
+          <a class="d2-row" href="services/#inspection" data-part="smoke">
+            <span class="d2-row__n">07</span>
+            <span class="d2-row__main"><span class="d2-row__name">Smoke chamber</span><span class="d2-row__prob">Damage here hides from a flashlight.</span></span>
+            <span class="d2-row__svc">Camera inspection</span>
+          </a>
+          <a class="d2-row" href="services/#dampers" data-part="damper">
+            <span class="d2-row__n">08</span>
+            <span class="d2-row__main"><span class="d2-row__name">Damper</span><span class="d2-row__prob">Stuck, rusted, or leaking heat all winter.</span></span>
+            <span class="d2-row__svc">Top-mounted dampers</span>
+          </a>
+          <a class="d2-row" href="services/#firebox" data-part="firebox">
+            <span class="d2-row__n">09</span>
+            <span class="d2-row__main"><span class="d2-row__name">Firebox</span><span class="d2-row__prob">Cracked firebrick and loose joints.</span></span>
+            <span class="d2-row__svc">Fireplace repair</span>
+          </a>
+        </nav>
+        <figure class="d2-fig">
+          <div class="chim d2-fig__chim" data-chim="fig">
+            <img class="chim__poster" src="../assets/img/poster/d2-assembled.webp" alt="A typical masonry chimney, cut open" width="1200" height="1646" loading="lazy" data-anchors="{&quot;cap&quot;:[0.6002,0.1861],&quot;crown&quot;:[0.653,0.2484],&quot;liner&quot;:[0.5498,0.3033],&quot;masonry&quot;:[0.6125,0.3069],&quot;flashing&quot;:[0.6413,0.3948],&quot;creosote&quot;:[0.4836,0.5395],&quot;smoke&quot;:[0.4303,0.6858],&quot;damper&quot;:[0.4391,0.707],&quot;firebox&quot;:[0.5938,0.7869]}">
+            <span class="d2-fig__dot" data-dot aria-hidden="true"></span>
+          </div>
+          <figcaption class="d2-caption">Shown: <span data-shown data-default="a typical masonry chimney, cut open">a typical masonry chimney, cut open</span></figcaption>
+        </figure>
+        <svg class="d2-hair" data-hair aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/><circle r="4"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="d2-work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="d2-head">
+        <h2 id="work-h"><span class="d2-serif">Where</span> <span class="d2-cond">Bob works.</span></h2>
+        <span class="d2-head__rule"></span>
+      </div>
+      <p class="d2-work__sub">Single-family homes and city blocks, all over North Jersey.</p>
+      <div class="d2-work__grid">
+        <figure class="d2-frame">
+          <div class="d2-frame__ph d2-frame__ph--suburb d2-wipe">
+            <img src="../assets/img/backdrops/backdrop-suburb.jpg" alt="" width="1024" height="688" loading="lazy">
+          </div>
+          <figcaption><span>The suburbs</span><i>Colonials, Tudors, capes</i></figcaption>
+        </figure>
+        <figure class="d2-frame">
+          <div class="d2-frame__ph d2-frame__ph--city d2-wipe">
+            <img src="../assets/img/backdrops/backdrop-city.jpg" alt="" width="1024" height="688" loading="lazy">
+          </div>
+          <figcaption><span>The city blocks</span><i>Row houses, multi-families</i></figcaption>
+        </figure>
+        <figure class="d2-frame">
+          <div class="d2-frame__ph d2-frame__ph--slot photo-slot d2-wipe">
+            <strong>Bob's photos go here</strong>
+            <span>Truck, crew, one before and after. Real ones only.</span>
+          </div>
+          <figcaption><span>On the job</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="d2-state" aria-labelledby="state-h">
+    <div class="wrap d2-state__in">
+      <div class="reveal">
+        <p class="d2-state__big">30 years. CSIA-certified. The guy who runs the state guild.</p>
+        <p class="d2-state__kick">No upsell. No laundry list.</p>
+      </div>
+      <div class="d2-state__revs" data-stagger>
+        <h2 class="d2-sc" id="state-h">What customers say</h2>
+        <figure class="reveal">
+          <blockquote><p>After he carefully inspected it, he said we didn't really need it.</p></blockquote>
+          <figcaption>Kathy B.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <blockquote><p>Very professional and the pricing was very good.</p></blockquote>
+          <figcaption>Steve K.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <blockquote><p>They got back to me quick and did the job without issue.</p></blockquote>
+          <figcaption>Justin E.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="d2-band" aria-labelledby="band-h">
+    <div class="wrap reveal">
+      <h2 id="band-h"><span class="d2-serif">Smell smoke? See a stain?</span> <span class="d2-cond">Get it looked at.</span></h2>
+      <div class="d2-cta d2-cta--center">
+        <a class="d2-btn" href="#book">Book an inspection</a>
+        <a class="d2-link" href="tel:+19734501947">Call 973-450-1947</a>
+      </div>
+    </div>
+  </section>
+
+<section class="book" id="book" aria-labelledby="book-h">
+  <div class="wrap book__in">
+    <div class="book__head">
+      <h2 id="book-h">Book an inspection.</h2>
+      <p>Tell us what you are seeing. We will call you to set a time.</p>
+      <p class="book__call"><a href="tel:+19734501947">Call 973-450-1947</a></p>
+    </div>
+    <form class="book__form" action="https://formspree.io/f/FORM_ID" method="POST" data-book-form>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="f-town">Town</label><input id="f-town" name="town" type="text" autocomplete="address-level2"></div>
+      <div class="field field--wide"><label for="f-noticing">What are you noticing?</label>
+        <select id="f-noticing" name="noticing">
+          <option value="Animals or birds in the flue" data-part="cap">Animals or birds in the flue</option>
+          <option value="Cracks on top of the chimney" data-part="crown">Cracks on top of the chimney</option>
+          <option value="Bits of tile in the firebox" data-part="liner">Bits of tile in the firebox</option>
+          <option value="White stains or flaking brick" data-part="masonry">White stains or flaking brick</option>
+          <option value="Water stain on the ceiling" data-part="flashing">Water stain on the ceiling</option>
+          <option value="Smoky smell, even in summer" data-part="creosote">Smoky smell, even in summer</option>
+          <option value="Buying or selling the house" data-part="smoke">Buying or selling the house</option>
+          <option value="Smoke backs up into the room" data-part="damper">Smoke backs up into the room</option>
+          <option value="Loose brick in the fireplace" data-part="firebox">Loose brick in the fireplace</option>
+          <option value="Not sure, just want it checked" data-part="none" selected>Not sure, just want it checked</option>
+        </select>
+      </div>
+      <div class="field field--wide"><label for="f-message">Anything else we should know?</label><textarea id="f-message" name="message" rows="4"></textarea></div>
+      <p class="hp" aria-hidden="true"><label for="f-gotcha">Leave this field empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></p>
+      <button class="book__send">Send request</button>
+      <p class="book__status" role="status" aria-live="polite" data-status data-success="Got it. We will call you to set a time." data-error="That did not go through. Call 973-450-1947 and we will take it by phone."></p>
+    </form>
+  </div>
+</section>
+
 </main>
+<footer class="site-footer">
+  <div class="wrap site-footer__in">
+    <div class="site-footer__brand">
+      <span class="logo-plate logo-plate--footer"><img class="site-footer__logo" src="../assets/logo/26_11_30_tophattails_logo_v14_oswald_yellowbar.svg" alt="Top Hat &amp; Tails Professional Chimney Service" width="2851" height="646" loading="lazy"></span>
+      <p>Chimney sweeping, inspection and repair across North Jersey.</p>
+    </div>
+    <address class="site-footer__col">
+      <span>105 Belmohr Street</span>
+      <span>Belleville, NJ 07109</span>
+      <span>Monday to Friday, 9 to 5</span>
+    </address>
+    <div class="site-footer__col">
+      <a href="tel:+19734501947">973-450-1947</a>
+      <span>Email coming soon</span>
+    </div>
+    <nav class="site-footer__col" aria-label="Footer">
+      <a href="./">HOME</a>
+      <a href="services/">SERVICES</a>
+      <img class="badge-verified" src="../assets/img/verifiedsecured.png" alt="Verified and secured" width="150" height="37" loading="lazy">
+    </nav>
+    <div class="site-footer__bot"><span>© 2026 Top Hat &amp; Tails Chimney</span><span>Built by Live Web Studios</span></div>
+  </div>
+</footer>
+
+<script src="../vendor/gsap/gsap.min.js" defer></script>
+<script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="../demo-2/js/home.js"></script>
 </body>
 </html>

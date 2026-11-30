@@ -25,7 +25,7 @@ export function createStage(canvas, opts = {}) {
   renderer.toneMappingExposure = 1.05;
 
   const scene = new THREE.Scene();
-  const chimney = buildChimney({ style, accent: opts.accent, line: opts.line, fill: opts.fill, lineWidth: opts.lineWidth, dim: opts.dim });
+  const chimney = buildChimney({ style, accent: opts.accent, line: opts.line, fill: opts.fill, lineWidth: opts.lineWidth, dim: opts.dim, presence: opts.presence });
   scene.add(chimney.root);
 
   if (real) {

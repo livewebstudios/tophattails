@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // tools/render.mjs: headless render of the chimney posters and the part plates, using the same kit the pages use.
-// Writes assets/img/poster/*.webp (+ .json anchor ratios) and assets/img/plates/{real,line}-<part>.webp.
+// Writes assets/img/poster/*.webp (+ .json anchor ratios), assets/img/plates/{real,line}-<part>.webp and plates.json (sizes).
 // Usage: node tools/render.mjs [posters|plates|test <name> "<query>"]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,6 +41,12 @@ try {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, Buffer.from(webp.split(',')[1], 'base64'));
     if (withJson) fs.writeFileSync(path.join(ROOT, out + '.json'), JSON.stringify(meta, null, 1) + '\n');
+    if (out.includes('/plates/')) {
+      const idx = path.join(ROOT, 'assets/img/plates/plates.json');
+      const all = fs.existsSync(idx) ? JSON.parse(fs.readFileSync(idx, 'utf8')) : {};
+      all[path.basename(out)] = { width: meta.width, height: meta.height };
+      fs.writeFileSync(idx, JSON.stringify(all, null, 1) + '\n');
+    }
     console.log(out, meta.width + 'x' + meta.height, Math.round(fs.statSync(file).size / 1024) + 'kb');
     await page.close();
   }

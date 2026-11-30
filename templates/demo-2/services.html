@@ -1,17 +1,84 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js d2 d2-services">
 <head>
 {{> head}}
+<meta name="theme-color" content="#F3EEE6">
+<link rel="preload" href="{{root}}assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}shared/css/tokens.css">
 <link rel="stylesheet" href="{{root}}shared/css/base.css">
+<link rel="stylesheet" href="{{root}}shared/css/form.css">
+<link rel="stylesheet" href="{{root}}demo-2/css/demo-2.css">
+<script type="application/ld+json">
+{{{jsonld}}}
+</script>
 </head>
 <body>
-<header><nav aria-label="{{ui.navLabel}}">{{#each navItems}}<a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a> {{/each}}</nav></header>
+<a class="skip" href="#main">{{ui.skip}}</a>
+{{> d2-nav}}
+
 <main id="main">
-  <h1>{{servicesPage.h1}}</h1>
+  <section class="d2-open">
+    <div class="wrap">
+      <p class="d2-sc">{{servicesPage.eyebrow}}</p>
+      <h1><span class="d2-serif">{{before servicesPage.h1 "services,"}}</span> <span class="d2-cond">{{after servicesPage.h1 "services,"}}</span></h1>
+      <p class="d2-open__sub">{{servicesPage.sub}}</p>
+    </div>
+  </section>
+
+  <div class="wrap d2-book">
+    <nav class="d2-toc" aria-label="{{ui.partChipsLabel}}">
+      <ol>
 {{#each parts}}
-  <section id="{{hash}}"><h2>{{service}}</h2></section>
+        <li><a href="#{{hash}}" data-toc="{{id}}"><i>{{n}}</i><span>{{part}}</span></a></li>
 {{/each}}
+      </ol>
+    </nav>
+    <div class="d2-chapters">
+{{#each parts}}
+      <section class="d2-ch{{#if @even}} d2-ch--flip{{/if}}" id="{{hash}}" data-part="{{id}}" aria-labelledby="{{hash}}-h">
+        <div class="d2-ch__text">
+          <p class="d2-ch__num">{{n}}</p>
+          <p class="d2-sc d2-ch__kick">{{part}}</p>
+          <h2 id="{{hash}}-h">{{service}}</h2>
+          <div class="d2-ch__cols">
+            <div>
+              <h3>{{servicesPage.labels.wrong}}</h3>
+              <p>{{wrong}}</p>
+              <h3>{{servicesPage.labels.do}}</h3>
+              <p>{{do}}</p>
+            </div>
+            <div>
+              <h3>{{servicesPage.labels.signs}}</h3>
+              <ul>
+{{#each signs}}
+                <li>{{this}}</li>
+{{/each}}
+              </ul>
+              <h3>{{servicesPage.labels.know}}</h3>
+              <p class="d2-ch__know">{{know}}</p>
+            </div>
+          </div>
+          <a class="d2-btn" href="#book" data-noticing="{{id}}" data-no-hash>{{home.ctaPrimary}}</a>
+        </div>
+        <figure class="d2-plate" data-plate>
+          <img src="{{root}}assets/img/plates/real-{{id}}.webp" alt="{{part}}" width="{{plateReal.width}}" height="{{plateReal.height}}" loading="lazy">
+        </figure>
+      </section>
+{{/each}}
+    </div>
+  </div>
+
+  <section class="d2-yearly" aria-labelledby="yearly-h">
+    <div class="wrap">
+      <h2 id="yearly-h" class="d2-serif">{{servicesPage.yearlyH2}}</h2>
+      <p>{{servicesPage.yearly}}</p>
+    </div>
+  </section>
+
+{{> form}}
 </main>
+{{> footer}}
+<script src="{{root}}vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="{{root}}demo-2/js/services.js"></script>
 </body>
 </html>

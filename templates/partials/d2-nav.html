@@ -1,0 +1,14 @@
+<header class="d2-nav" data-nav>
+  <div class="d2-nav__in">
+    <a class="d2-nav__logo" href="{{homeHref}}"><img src="{{logoSrc}}" alt="{{logoAlt}}" width="2851" height="646"></a>
+    <nav class="d2-nav__links" aria-label="{{ui.navLabel}}">
+{{#each navItems}}
+      <a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a>
+{{/each}}
+    </nav>
+    <div class="d2-nav__cta">
+      <a class="d2-nav__phone" href="{{brand.phoneHref}}">{{brand.phone}}</a>
+      <a class="d2-btn d2-btn--sm" href="#book">{{home.ctaPrimary}}</a>
+    </div>
+  </div>
+</header>

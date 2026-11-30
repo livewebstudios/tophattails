@@ -1,15 +1,158 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js d2 d2-home">
 <head>
 {{> head}}
+<meta name="theme-color" content="#F3EEE6">
+<link rel="preload" href="{{root}}assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{root}}assets/img/poster/d2-assembled.webp" type="image/webp">
 <link rel="stylesheet" href="{{root}}shared/css/tokens.css">
 <link rel="stylesheet" href="{{root}}shared/css/base.css">
+<link rel="stylesheet" href="{{root}}shared/css/form.css">
+<link rel="stylesheet" href="{{root}}demo-2/css/demo-2.css">
+<script type="application/ld+json">
+{{{jsonld}}}
+</script>
 </head>
 <body>
-<header><nav aria-label="{{ui.navLabel}}">{{#each navItems}}<a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a> {{/each}}</nav></header>
+<a class="skip" href="#main">{{ui.skip}}</a>
+{{> d2-nav}}
+
 <main id="main">
-  <h1>{{home.h1}}</h1>
-  <nav aria-label="{{ui.partsNavLabel}}"><ul>{{#each parts}}<li><a href="{{href}}">{{part}}: {{lower service}}</a></li>{{/each}}</ul></nav>
+  <section class="d2-hero" aria-labelledby="hero-h">
+    <span class="d2-ghost" aria-hidden="true" data-ghost>{{ui.ghost}}</span>
+    <div class="d2-hero__art" aria-hidden="true">
+      <div class="d2-arch">
+{{#if backdrop.suburb}}
+        <img class="d2-arch__img" src="{{root}}assets/img/backdrops/backdrop-suburb.jpg" alt="" width="1024" height="688" data-arch>
+{{else}}
+        <svg class="d2-arch__sky" viewBox="0 0 520 300" preserveAspectRatio="xMidYMax slice" fill="currentColor">{{{sky "suburb" 520 300 14 1.1}}}</svg>
+{{/if}}
+      </div>
+      <div class="chim d2-hero__chim" data-chim="hero">
+        <img class="chim__poster" src="{{root}}assets/img/poster/d2-assembled.webp" alt="" width="{{posters.d2-assembled.width}}" height="{{posters.d2-assembled.height}}" fetchpriority="high">
+        <canvas class="chim__canvas" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="wrap d2-hero__in">
+      <div class="d2-hero__copy">
+        <p class="d2-sc">{{home.eyebrow}}</p>
+        <h1 id="hero-h"><span class="d2-serif">{{before home.h1 "when"}}</span> <span class="d2-cond">{{{accentAfter home.h1 "when" home.h1Accent}}}</span></h1>
+        <p class="d2-hero__sub">{{home.sub}}</p>
+        <div class="d2-cta">
+          <a class="d2-btn" href="#book">{{home.ctaPrimary}}</a>
+          <a class="d2-link" href="{{brand.phoneHref}}">{{home.ctaCall}}</a>
+        </div>
+        <p class="d2-since">{{home.since}}</p>
+      </div>
+      <ul class="d2-cred">
+{{#each home.chips}}
+        <li>{{this}}</li>
+{{/each}}
+      </ul>
+      <div class="d2-pip photo-slot">
+        <strong>{{tilePlaceholder.note}}</strong>
+        <span>{{tilePlaceholder.placeholder}}</span>
+      </div>
+      <p class="d2-caption d2-caption--hero">{{ui.shownPrefix}}<span data-shown data-default="{{ui.shownDefault}}">{{ui.shownDefault}}</span></p>
+    </div>
+  </section>
+
+  <section class="d2-index" id="parts" aria-labelledby="parts-h">
+    <div class="wrap">
+      <p class="d2-sc d2-kicker">{{home.partsEyebrow}}</p>
+      <div class="d2-head">
+        <h2 id="parts-h"><span class="d2-serif">{{before home.partsH2.d2 "top"}}</span> <span class="d2-cond">{{after home.partsH2.d2 "top"}}</span></h2>
+        <span class="d2-head__rule"></span>
+        <p class="d2-sc d2-head__aside">{{home.partsAside}}</p>
+      </div>
+      <p class="d2-index__sub">{{home.partsSub}}</p>
+      <div class="d2-index__body" data-index>
+        <nav class="d2-rows" aria-label="{{ui.partsNavLabel}}">
+{{#each parts}}
+          <a class="d2-row" href="{{href}}" data-part="{{id}}">
+            <span class="d2-row__n">{{n}}</span>
+            <span class="d2-row__main"><span class="d2-row__name">{{part}}</span><span class="d2-row__prob">{{problem}}</span></span>
+            <span class="d2-row__svc">{{service}}</span>
+          </a>
+{{/each}}
+        </nav>
+        <figure class="d2-fig">
+          <div class="chim d2-fig__chim" data-chim="fig">
+            <img class="chim__poster" src="{{root}}assets/img/poster/d2-assembled.webp" alt="{{ui.chimneyAlt}}" width="{{posters.d2-assembled.width}}" height="{{posters.d2-assembled.height}}" loading="lazy" data-anchors="{{json posters.d2-assembled.anchors}}">
+            <span class="d2-fig__dot" data-dot aria-hidden="true"></span>
+          </div>
+          <figcaption class="d2-caption">{{ui.shownPrefix}}<span data-shown data-default="{{ui.shownDefault}}">{{ui.shownDefault}}</span></figcaption>
+        </figure>
+        <svg class="d2-hair" data-hair aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/><circle r="4"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="d2-work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="d2-head">
+        <h2 id="work-h"><span class="d2-serif">{{before home.whereH2 "Where"}}</span> <span class="d2-cond">{{after home.whereH2 "Where"}}</span></h2>
+        <span class="d2-head__rule"></span>
+      </div>
+      <p class="d2-work__sub">{{home.whereSub}}</p>
+      <div class="d2-work__grid">
+{{#each tilesPhoto}}
+        <figure class="d2-frame">
+          <div class="d2-frame__ph d2-frame__ph--{{kind}} d2-wipe">
+{{#if has}}
+            <img src="{{root}}assets/img/backdrops/backdrop-{{kind}}.jpg" alt="" width="1024" height="688" loading="lazy">
+{{else}}
+            <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMax slice" fill="currentColor" aria-hidden="true">{{{sky kind 400 280 31 1}}}</svg>
+{{/if}}
+          </div>
+          <figcaption><span>{{title}}</span><i>{{note}}</i></figcaption>
+        </figure>
+{{/each}}
+        <figure class="d2-frame">
+          <div class="d2-frame__ph d2-frame__ph--slot photo-slot d2-wipe">
+            <strong>{{tilePlaceholder.note}}</strong>
+            <span>{{tilePlaceholder.placeholder}}</span>
+          </div>
+          <figcaption><span>{{tilePlaceholder.title}}</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="d2-state" aria-labelledby="state-h">
+    <div class="wrap d2-state__in">
+      <div class="reveal">
+        <p class="d2-state__big">{{home.statement}}</p>
+        <p class="d2-state__kick">{{home.statementKicker}}</p>
+      </div>
+      <div class="d2-state__revs" data-stagger>
+        <h2 class="d2-sc" id="state-h">{{home.reviewsEyebrow}}</h2>
+{{#each reviews}}
+        <figure class="reveal">
+          <blockquote><p>{{quote}}</p></blockquote>
+          <figcaption>{{who}}</figcaption>
+        </figure>
+{{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="d2-band" aria-labelledby="band-h">
+    <div class="wrap reveal">
+      <h2 id="band-h"><span class="d2-serif">{{before home.bandH2 "stain?"}}</span> <span class="d2-cond">{{after home.bandH2 "stain?"}}</span></h2>
+      <div class="d2-cta d2-cta--center">
+        <a class="d2-btn" href="#book">{{home.ctaPrimary}}</a>
+        <a class="d2-link" href="{{brand.phoneHref}}">{{home.ctaCall}}</a>
+      </div>
+    </div>
+  </section>
+
+{{> form}}
 </main>
+{{> footer}}
+<script src="{{root}}vendor/gsap/gsap.min.js" defer></script>
+<script src="{{root}}vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="{{root}}vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="{{root}}demo-2/js/home.js"></script>
 </body>
 </html>

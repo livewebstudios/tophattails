@@ -5,6 +5,7 @@
 //   buildChimney({ style, accent, line, fill, lineWidth, dim })
 //   style: 'real' (brick textures, PBR, shadows) or 'line' (hidden-line blueprint drawing)
 //   dim:   the page background color. Parts that are not active fade toward it.
+//   presence: how much of themselves the other parts keep while one is active (0.35 by default).
 //
 // Returns { root, parts, anchors, ids, bounds, setExplode, setPartExplode, setActive, setHover,
 //           setExplodeMap, setScanY, setLiftDir, setFlicker, setResolution, partCenter, anchorWorld, linkIdOf,
@@ -22,9 +23,9 @@ export const PART_IDS = ['cap', 'crown', 'liner', 'masonry', 'flashing', 'creoso
 const CHAIN = ['cap', 'crown', 'liner', 'masonry', 'smoke', 'damper'];
 const GAP = { cap: 0.9, crown: 1.0, liner: 3.3, masonry: 0.95, smoke: 0.85, damper: 0.95 };
 const ROOF_SLIDE = 1.15, FLASH_SLIDE = 0.5, SOOT_SLIDE = 0.55;
-const MIN_PRESENCE = 0.35;
 
-export function buildChimney({ style = 'real', accent = '#f26a21', line = '#9fd3ff', fill = '#0f2338', lineWidth = 2, dim = '#15171a' } = {}) {
+export function buildChimney({ style = 'real', accent = '#f26a21', line = '#9fd3ff', fill = '#0f2338', lineWidth = 2, dim = '#15171a', presence = 0.35 } = {}) {
+  const MIN_PRESENCE = presence; // how far the other parts drop back while one part is active
   const lineOnly = style === 'line';
   const ACCENT = new THREE.Color(accent), LINE = new THREE.Color(line), FILL = new THREE.Color(fill), DIM = new THREE.Color(dim);
   const WARM = new THREE.Color('#ff8a3a');

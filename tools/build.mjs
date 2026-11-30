@@ -146,6 +146,7 @@ if (exists('assets/img/poster')) {
     if (f.endsWith('.json')) posters[f.replace('.json', '')] = JSON.parse(read(`assets/img/poster/${f}`));
   }
 }
+const plates = exists('assets/img/plates/plates.json') ? JSON.parse(read('assets/img/plates/plates.json')) : {};
 const backdrop = {};
 for (const k of ['suburb', 'city', 'dusk']) backdrop[k] = exists(`assets/img/backdrops/backdrop-${k}.jpg`);
 
@@ -191,7 +192,7 @@ function pageData(demo, page) {
   const homeHref = isHome ? './' : '../';
   const servicesHref = isHome ? 'services/' : './';
   const partBase = isHome ? 'services/#' : '#';
-  const parts = site.parts.map((p, i) => ({ ...p, href: partBase + p.hash, i, side: i % 2 ? 'left' : 'right' }));
+  const parts = site.parts.map((p, i) => ({ ...p, href: partBase + p.hash, i, plateReal: plates[`real-${p.id}`], plateLine: plates[`line-${p.id}`] }));
   return {
     ...site, ui, posters, backdrop, demo, page, isHome, isServices: !isHome, root, homeHref, servicesHref, parts,
     year: '2026',
