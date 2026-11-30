@@ -13,11 +13,13 @@ const CANDIDATES = [
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
 ].filter(Boolean);
 
+// webgl: true draws WebGL in software (SwiftShader, works anywhere), 'gpu' uses the machine's real GPU, false turns 3D off.
 export async function launch({ webgl = true, args = [] } = {}) {
   const exe = CANDIDATES.find((p) => fs.existsSync(p));
   if (!exe) throw new Error('Chrome not found. Set the CHROME environment variable to its path.');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tht-chrome-'));
-  const gl = webgl ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] : ['--disable-gpu', '--disable-3d-apis'];
+  const gl = webgl === 'gpu' ? ['--ignore-gpu-blocklist', '--enable-webgl', '--enable-gpu-rasterization']
+    : webgl ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] : ['--disable-gpu', '--disable-3d-apis'];
   const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', ...gl, ...args, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const wsUrl = await new Promise((ok, no) => {
     let buf = '';

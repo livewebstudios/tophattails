@@ -82,19 +82,25 @@ export function createStage(canvas, opts = {}) {
 
   // ---------- render loop: on demand, plus a live loop only while something asks for it ----------
   const tickers = new Set(), afterRender = new Set();
-  let raf = 0, running = true, dirty = true, last = 0, frames = 0, readyOk;
+  // Exactly one frame is ever queued. A ticker or an after-render callback that asks for a render while a frame is
+  // running only marks the scene dirty: the end of the frame decides whether another frame is needed. (Queuing from
+  // inside the frame as well doubled the queued frames every frame and froze the page within a second.)
+  let raf = 0, running = true, dirty = true, last = 0, frames = 0, inFrame = false, readyOk;
   const ready = new Promise((ok) => { readyOk = ok; });
   function renderNow() { renderer.render(scene, camera); frames++; for (const fn of afterRender) fn(); if (frames === 1) readyOk(); }
   function frame(t) {
-    raf = 0;
+    raf = 0; inFrame = true;
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t;
     let alive = false;
-    for (const fn of tickers) if (fn(dt, t / 1000) === true) alive = true;
-    if (chimney.update(dt)) alive = true;
-    if (dirty || alive) { dirty = false; renderNow(); }
-    if (alive && running) raf = requestAnimationFrame(frame); else last = 0;
+    try {
+      for (const fn of tickers) if (fn(dt, t / 1000) === true) alive = true;
+      if (chimney.update(dt)) alive = true;
+      if (dirty || alive) { dirty = false; renderNow(); }
+    } finally { inFrame = false; }
+    if ((alive || dirty) && running && !raf) raf = requestAnimationFrame(frame);
+    else if (!alive) last = 0;
   }
-  function requestRender() { dirty = true; if (running && !raf) raf = requestAnimationFrame(frame); }
+  function requestRender() { dirty = true; if (running && !raf && !inFrame) raf = requestAnimationFrame(frame); }
   const onFrame = (fn) => { tickers.add(fn); requestRender(); return () => tickers.delete(fn); };
   const onRender = (fn) => { afterRender.add(fn); return () => afterRender.delete(fn); };
   let held = false;

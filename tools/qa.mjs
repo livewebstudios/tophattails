@@ -53,6 +53,24 @@ async function checks() {
       }
       record('1 seven pages load with no console errors (WebGL on and off)', bad);
     }
+    // render loops stay bounded. Runs with the loop free (no hold), scrolling the page, and counts how many
+    // animation-frame callbacks are queued per frame. A runaway loop shows up as hundreds, a healthy page as a few.
+    {
+      const bad = [];
+      const COUNT = `(() => { let n = 0, max = 0; const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => { n++; return raf(f); }; const tick = () => { max = Math.max(max, n); n = 0; raf(tick); }; raf(tick); window.__rafMax = () => max; })()`;
+      for (const p of PAGES.slice(1)) {
+        const page = await gl.newPage({ width: 1440, height: 900 });
+        await page.send('Page.addScriptToEvaluateOnNewDocument', { source: COUNT });
+        await page.goto(BASE + p.url); await page.wait(500);
+        await page.evaluate(`window.dispatchEvent(new Event('pointermove'))`);
+        await page.evaluate(`(async () => { const t0 = Date.now(); while (document.documentElement.classList.contains('is-3d') && !window.__tht && Date.now() - t0 < 20000) await new Promise((r) => setTimeout(r, 200)); })()`);
+        for (const f of [0.1, 0.25, 0.4, 0.6]) { await page.evaluate(`window.scrollTo(0, document.documentElement.scrollHeight * ${f})`); await page.wait(900); }
+        const max = await page.evaluate('window.__rafMax()');
+        if (max > 12) bad.push(`${p.name}: up to ${max} frame callbacks queued in one frame`);
+        await page.close();
+      }
+      record('render loops stay bounded while scrolling (no runaway frames)', bad);
+    }
     // 9. no horizontal scroll at six widths, live and poster modes
     {
       const bad = [];
