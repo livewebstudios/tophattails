@@ -4,7 +4,7 @@
   --panel-h:clamp(620px,calc(100vh - var(--nav-h) - 30px),820px);
   --d3-grid-a:rgba(191,227,255,.07);--d3-grid-b:rgba(191,227,255,.035);--d3-line-soft:rgba(191,227,255,.4);--d3-read:rgba(8,22,36,.94);
   --d3-line-55:rgba(255,255,255,.55);--d3-tint:rgba(255,255,255,.1);--d3-line-20:rgba(255,255,255,.2);--d3-deep:rgba(0,0,0,.35);--d3-wash-1:rgba(12,33,54,.92);--d3-wash-2:rgba(12,33,54,.55);--d3-wash-3:rgba(12,33,54,0);
-  --d3-badge:#FFF3EA;--d3-dash:#8FA1B4;--d3-glow:rgba(242,106,33,.7);--d3-trail:rgba(242,106,33,.16);--d3-halo:rgba(242,106,33,.28);--d3-shadow:rgba(12,33,54,.16);
+  --d3-badge:#FFF3EA;--d3-dash:#8FA1B4;--d3-glow:rgba(242,106,33,.7);--d3-trail:rgba(242,106,33,.16);--d3-halo:rgba(242,106,33,.28);--d3-sun-halo:rgba(253,201,11,.3);--d3-shadow:rgba(12,33,54,.16);
   --slot-a:var(--d3-soft);--slot-b:#E3E9F0;--slot-line:var(--d3-dash);--slot-ink:var(--d3-ink);
   --bk-bg:var(--white);--bk-ink:var(--d3-ink);--bk-muted:var(--d3-muted);--bk-accent:var(--ember);--bk-field-bg:var(--white);--bk-field-border:#7F8FA1;
   --bk-h2:800 clamp(36px,3.6vw,52px)/1.05 var(--f-mont);--bk-call:800 26px/1.2 var(--f-mont);--bk-label:500 11.5px/1 var(--f-mono);--bk-label-ls:.12em;--bk-field:500 16px/1.4 var(--f-mont);
@@ -75,7 +75,14 @@
 .d3-reads{position:absolute;inset:0;z-index:6;pointer-events:none}
 .d3-read{--x:var(--ax,50%);--y:var(--ay,50%)}
 .d3-read__dot{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;pointer-events:auto;opacity:0;transform:scale(.4);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
-.d3-read__dot::before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 5px var(--d3-halo)}
+.d3-read__dot::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--navy),0 0 0 6px var(--d3-sun-halo)}
+.d3-read__dot::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid var(--sun);opacity:0;animation:d3-ping 2.2s var(--ease-out) infinite}
+@keyframes d3-ping{0%{opacity:.8;transform:scale(.6)}80%,100%{opacity:0;transform:scale(1.5)}}
+/* hint above the drawing: tells people the dots open */
+.d3-hint{position:absolute;left:50%;top:0;z-index:5;margin:0;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;pointer-events:none;font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
+.d3-hint::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--d3-sun-halo)}
+.d3-hint__tap{display:none}
+@media (hover:none){.d3-hint__click{display:none}.d3-hint__tap{display:inline}}
 .d3-read.is-lit .d3-read__dot,.no-3d .d3-read__dot,.no-js .d3-read__dot{opacity:1;transform:none}
 .d3-read__card{position:absolute;left:0;right:0;top:calc(100% + 12px);display:grid;gap:3px;padding:12px 14px;background:var(--d3-read);border:1px solid var(--d3-line-soft);border-radius:10px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
 .d3-read.is-open .d3-read__card,.d3-read:focus-visible .d3-read__card{opacity:1;pointer-events:auto;transform:none}

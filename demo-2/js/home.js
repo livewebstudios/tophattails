@@ -19,7 +19,7 @@ else {
 const hero = $('.d2-hero'), ghost = $('[data-ghost]'), archImg = $('[data-arch]');
 const heroHolder = $('[data-chim="hero"]'), figHolder = $('[data-chim="fig"]'), body = $('[data-index]');
 const rows = $$('.d2-row'), ids = rows.map((r) => r.dataset.part), names = rows.map((r) => $('.d2-row__name', r).textContent);
-const shown = $$('[data-shown]'), hair = $('[data-hair]'), hairLine = $('line', hair), hairDot = $('circle', hair), dot = $('[data-dot]');
+const shown = $$('[data-shown]'), hair = $('[data-hair]'), hairLine = $('line', hair), hairDots = $$('circle', hair), dot = $('[data-dot]');
 const anchorOf = posterAnchors($('.chim__poster', figHolder));
 const wide = () => window.innerWidth >= 1000;
 let stage = null, chimney = null, mode = 'hero', active = -2;
@@ -50,7 +50,7 @@ function drawHair() {
   const b = body.getBoundingClientRect(), r = rows[active].getBoundingClientRect(), c = stage.canvas.getBoundingClientRect(), a = stage.project(ids[active]);
   const x1 = r.right - b.left + 12, y1 = r.top + r.height / 2 - b.top, x2 = c.left - b.left + a.x, y2 = c.top - b.top + a.y;
   hairLine.setAttribute('x1', x1.toFixed(1)); hairLine.setAttribute('y1', y1.toFixed(1)); hairLine.setAttribute('x2', x2.toFixed(1)); hairLine.setAttribute('y2', y2.toFixed(1));
-  hairDot.setAttribute('cx', x2.toFixed(1)); hairDot.setAttribute('cy', y2.toFixed(1));
+  hairDots.forEach((d) => { d.setAttribute('cx', x2.toFixed(1)); d.setAttribute('cy', y2.toFixed(1)); });
   hair.classList.toggle('is-on', true);
 }
 

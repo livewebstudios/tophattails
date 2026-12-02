@@ -2,7 +2,7 @@
 .d2{
   --gutter:clamp(20px,6.9vw,100px);--wrap:1240px;--focus:var(--brick);--nav-h:96px;--bleed:min(22px,var(--gutter));--rise:16px;
   --d2-rule:rgba(27,26,24,.18);--d2-rule-strong:rgba(27,26,24,.3);--d2-ghost:rgba(27,26,24,.11);--d2-muted-on-ink:#B3AB9F;--d2-rule-on-ink:rgba(255,255,255,.22);
-  --d2-arch-1:#F7D98C;--d2-arch-2:#F4B56A;--d2-arch-3:#E8845A;--d2-arch-4:#C9553F;--d2-sky:#7D2A20;--d2-shadow:rgba(60,20,10,.26);
+  --d2-arch-1:#F7D98C;--d2-arch-2:#F4B56A;--d2-arch-3:#E8845A;--d2-arch-4:#C9553F;--d2-sky:#7D2A20;--d2-shadow:rgba(60,20,10,.26);--d2-sun-halo:rgba(253,201,11,.35);
   --slot-a:var(--bone);--slot-b:#DED5C6;--slot-line:#8A8277;--slot-ink:var(--ink);
   --bk-bg:var(--paper);--bk-ink:var(--ink);--bk-muted:var(--muted-on-paper);--bk-accent:var(--brick);--bk-field-bg:var(--white);--bk-field-border:rgba(27,26,24,.55);
   --bk-h2:800 clamp(46px,5.6vw,80px)/.92 var(--f-barlow);--bk-call:400 italic 26px/1.2 var(--f-playfair);--bk-label:600 11.5px/1 var(--f-inter);--bk-label-ls:.2em;--bk-field:400 16px/1.4 var(--f-inter);
@@ -110,8 +110,10 @@
 .d2-fig{position:sticky;top:var(--nav-h);z-index:5;order:-1;height:44vh;min-height:280px;margin-inline:calc(var(--gutter) * -1);background:var(--paper);border-bottom:1px solid var(--d2-rule)}
 .d2-fig__chim{position:absolute;inset:10px 0 30px}
 .d2-fig .d2-caption{position:absolute;right:var(--gutter);bottom:8px}
-.d2-fig__dot{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px var(--d2-rule);opacity:0;transition:transform .5s var(--ease-inout),opacity .3s var(--ease-out)}
+.d2-fig__dot{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--ink),0 0 0 7px var(--d2-sun-halo);opacity:0;transition:transform .5s var(--ease-inout),opacity .3s var(--ease-out)}
 .no-3d .d2-fig__dot.is-on{opacity:1}
+.d2-fig__dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--sun);opacity:0;animation:d2-ping 2.2s var(--ease-out) infinite}
+@keyframes d2-ping{0%{opacity:.9;transform:scale(.5)}80%,100%{opacity:0;transform:scale(1.6)}}
 .d2-hair{display:none}
 @media (min-width:1000px){
   .d2-index{padding:112px 0 120px}
@@ -122,10 +124,11 @@
   .d2-fig{order:0;top:12vh;height:76vh;min-height:0;margin:0;background:none;border:0;align-self:start}
   .d2-fig__chim{inset:0 0 30px;filter:drop-shadow(0 30px 40px var(--d2-shadow))}
   .d2-fig .d2-caption{right:0;bottom:0}
-  .d2-hair{display:block;position:absolute;inset:0;z-index:3;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none;opacity:0;transition:opacity .3s var(--ease-out)}
+  .d2-hair{display:block;position:absolute;inset:0;z-index:6;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none;opacity:0;transition:opacity .3s var(--ease-out)}
   .d2-hair.is-on{opacity:1}
   .d2-hair line{stroke:var(--ink);stroke-width:1}
-  .d2-hair circle{fill:var(--ink)}
+  .d2-hair .d2-hair__dot{fill:var(--sun);stroke:var(--ink);stroke-width:2}
+  .d2-hair .d2-hair__ping{fill:none;stroke:var(--sun);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:d2-ping 2.2s var(--ease-out) infinite}
 }
 
 /* ---------- where Bob works ---------- */
